@@ -1,0 +1,235 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,longtable,array,calc,tikz}
+\usepackage[margin=0.95in,top=0.8in,bottom=0.85in,footskip=0.4in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\pdfstringdefDisableCommands{\let\(\empty\let\)\empty}\hypersetup{unicode,pdftitle={Theorems and exact values for Ramsey numbers of books and of K(2,n)},pdfauthor={Juan Luis Linares O.}}
+\definecolor{rojo}{HTML}{C0322B}\definecolor{azul}{HTML}{2F5FA8}\definecolor{verde}{HTML}{CDEBCB}\definecolor{verdeb}{HTML}{2E7D32}\definecolor{celeste}{HTML}{DCE8F8}\definecolor{gris}{HTML}{E4E4E4}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}\DeclareUnicodeCharacter{2082}{\ensuremath{_2}}\DeclareUnicodeCharacter{2212}{\ensuremath{-}}\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\newcounter{none}\newcommand{\real}[1]{#1}\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\newcommand{\pandocbounded}[1]{#1}\newcommand{\fuente}[1]{{\small\color{black!65}#1\par}}
+\newcommand{\caja}[5]{\tikz[baseline=(n.base)]{\node[draw=#2,#3,line width=.6pt,fill=#1,rounded corners=1.5pt,inner xsep=2pt,inner ysep=2.5pt,align=center,minimum width=1.52cm,font=\scriptsize] (n) {\textbf{#4}\\#5};}\hspace{2pt}\allowbreak}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 2pt}\setlength{\emergencystretch}{4em}\setlength{\LTleft}{0pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Theorems and exact values for Ramsey numbers of books and of $K_{2,n}$\par}\vspace{9pt}
+{\large Juan Luis Linares O.}\\[2pt]
+{\small\href{https://orcid.org/0009-0007-6510-8409}{ORCID 0009-0007-6510-8409}}\\[4pt]
+Version 1, 29 December 2026
+\end{center}
+\section*{Abstract}
+
+This document collects the theorems we obtained while studying two families of Ramsey numbers, those of books and those of \(K_{2,n}\), together with the exact values we solved with each of them. The asterisk \textbf{(*)} means that we do not know whether the theorem is original or had already been proved by others. We did not find the collection published, but we cannot guarantee that it has not been. Each statement says which part belongs to other authors. The list of values uses boxes: green, the 83 for which we found no earlier determination; blue, the 38 already solved, with a note on their author; gray, the 3 that we could not compare. Of the 83 green values, 70 are proved in Lean 4 and 13 also depend on matrices already published by others.
+
+\section*{Definitions and how to read this document}
+
+A book \(B_k\) is the union of \(k\) triangles sharing an edge. \(K_{2,n}\) is the graph of two points joined to \(n\) others. \(R(G,H)\) is the least \(N\) such that every coloring in red and blue of the edges of the complete graph \(K_N\) contains a red \(G\) or a blue \(H\). \emph{Lean} means that the proof was checked by the program Lean 4 {[}15{]} with the library mathlib {[}16{]} and again, step by step, by \emph{leanchecker}. \emph{By hand} means that the proof is written out and did not pass through Lean in full. The proofs about \(K_{2,n}\) are in the document that accompanies this one, \textbf{{[}D{]}}, ``Proofs for the Ramsey numbers of \(K_{2,n}\)''. That of Theorem 1 is in {[}14{]}, and that of Theorem 2 follows by combining the coloring with the bound of {[}6{]}.
+
+\section*{The solved cases}
+
+\begin{center}\small \caja{verde}{verdeb}{solid}{83}{none found} \quad \caja{celeste}{azul}{dashed}{38}{known} \quad \caja{gris}{black!55}{dotted}{3}{not compared}\end{center}
+
+\textbf{Books, $R(B_a,B_b)$.} Top, the value; bottom, $(a,b)$.
+
+{\raggedright\textbf{$b-a=0$}\quad \caja{verde}{verdeb}{solid}{129}{(32, 32)}\caja{verde}{verdeb}{solid}{141}{(35, 35)}\caja{verde}{verdeb}{solid}{161}{(40, 40)}\caja{verde}{verdeb}{solid}{177}{(44, 44)}\caja{verde}{verdeb}{solid}{209}{(52, 52)}\caja{verde}{verdeb}{solid}{249}{(62, 62)}\par}
+
+{\raggedright\textbf{$b-a=1$}\quad \caja{verde}{verdeb}{solid}{255}{(63, 64)}\caja{verde}{verdeb}{solid}{259}{(64, 65)}\caja{verde}{verdeb}{solid}{271}{(67, 68)}\caja{verde}{verdeb}{solid}{291}{(72, 73)}\caja{verde}{verdeb}{solid}{311}{(77, 78)}\caja{verde}{verdeb}{solid}{323}{(80, 81)}\caja{verde}{verdeb}{solid}{435}{(108, 109)}\par}
+
+{\raggedright\textbf{$b-a=2$}\quad \caja{verde}{verdeb}{solid}{125}{(30, 32)}\caja{verde}{verdeb}{solid}{133}{(32, 34)}\caja{verde}{verdeb}{solid}{141}{(34, 36)}\caja{verde}{verdeb}{solid}{149}{(36, 38)}\caja{verde}{verdeb}{solid}{157}{(38, 40)}\caja{verde}{verdeb}{solid}{173}{(42, 44)}\caja{verde}{verdeb}{solid}{181}{(44, 46)}\caja{verde}{verdeb}{solid}{197}{(48, 50)}\caja{verde}{verdeb}{solid}{229}{(56, 58)}\caja{verde}{verdeb}{solid}{245}{(60, 62)}\caja{verde}{verdeb}{solid}{269}{(66, 68)}\par}
+
+{\raggedright\textbf{$b-a=3$}\quad \caja{celeste}{azul}{dashed}{55\,\textsuperscript{b}}{(12, 15)}\caja{celeste}{azul}{dashed}{67\,\textsuperscript{b}}{(15, 18)}\caja{celeste}{azul}{dashed}{71\,\textsuperscript{b}}{(16, 19)}\caja{celeste}{azul}{dashed}{79\,\textsuperscript{b}}{(18, 21)}\caja{celeste}{azul}{dashed}{87\,\textsuperscript{b}}{(20, 23)}\caja{celeste}{azul}{dashed}{91\,\textsuperscript{b}}{(21, 24)}\caja{celeste}{azul}{dashed}{95\,\textsuperscript{a}}{(22, 25)}\caja{celeste}{azul}{dashed}{103\,\textsuperscript{b}}{(24, 27)}\caja{celeste}{azul}{dashed}{107\,\textsuperscript{b}}{(25, 28)}\caja{celeste}{azul}{dashed}{111\,\textsuperscript{b}}{(26, 29)}\caja{celeste}{azul}{dashed}{115\,\textsuperscript{b}}{(27, 30)}\caja{celeste}{azul}{dashed}{119\,\textsuperscript{a}}{(28, 31)}\caja{celeste}{azul}{dashed}{123\,\textsuperscript{a}}{(29, 32)}\caja{celeste}{azul}{dashed}{127\,\textsuperscript{b}}{(30, 33)}\caja{celeste}{azul}{dashed}{131\,\textsuperscript{a}}{(31, 34)}\caja{verde}{verdeb}{solid}{135}{(32, 35)}\caja{celeste}{azul}{dashed}{139\,\textsuperscript{a}}{(33, 36)}\caja{celeste}{azul}{dashed}{147\,\textsuperscript{a}}{(35, 38)}\caja{verde}{verdeb}{solid}{151}{(36, 39)}\caja{verde}{verdeb}{solid}{155}{(37, 40)}\caja{verde}{verdeb}{solid}{159}{(38, 41)}\caja{verde}{verdeb}{solid}{167}{(40, 43)}\caja{verde}{verdeb}{solid}{171}{(41, 44)}\caja{verde}{verdeb}{solid}{175}{(42, 45)}\par}
+
+{\raggedright\textbf{$b-a=4$}\quad \caja{celeste}{azul}{dashed}{41\,\textsuperscript{b}}{(8, 12)}\caja{celeste}{azul}{dashed}{49\,\textsuperscript{b}}{(10, 14)}\caja{celeste}{azul}{dashed}{57\,\textsuperscript{b}}{(12, 16)}\caja{celeste}{azul}{dashed}{65\,\textsuperscript{a}}{(14, 18)}\caja{celeste}{azul}{dashed}{73\,\textsuperscript{a}}{(16, 20)}\caja{celeste}{azul}{dashed}{81\,\textsuperscript{a}}{(18, 22)}\caja{celeste}{azul}{dashed}{89\,\textsuperscript{a}}{(20, 24)}\caja{celeste}{azul}{dashed}{97\,\textsuperscript{a}}{(22, 26)}\caja{celeste}{azul}{dashed}{105\,\textsuperscript{a}}{(24, 28)}\caja{celeste}{azul}{dashed}{113\,\textsuperscript{a}}{(26, 30)}\caja{celeste}{azul}{dashed}{121\,\textsuperscript{a}}{(28, 32)}\caja{celeste}{azul}{dashed}{129\,\textsuperscript{a}}{(30, 34)}\caja{verde}{verdeb}{solid}{137}{(32, 36)}\caja{verde}{verdeb}{solid}{141\,\textsuperscript{d}}{(33, 37)}\caja{verde}{verdeb}{solid}{145}{(34, 38)}\caja{verde}{verdeb}{solid}{153}{(36, 40)}\caja{verde}{verdeb}{solid}{161}{(38, 42)}\caja{verde}{verdeb}{solid}{169}{(40, 44)}\par}
+
+\textbf{$R(K_{2,n},K_{2,n})=4n-3$.} Top, the value; bottom, $n$.
+
+{\raggedright \caja{gris}{black!55}{dotted}{69\,\textsuperscript{f}}{18}\caja{gris}{black!55}{dotted}{77\,\textsuperscript{f}}{20}\caja{gris}{black!55}{dotted}{93\,\textsuperscript{f}}{24}\caja{celeste}{azul}{dashed}{129\,\textsuperscript{c}}{33}\caja{verde}{verdeb}{solid}{133}{34}\caja{verde}{verdeb}{solid}{141}{36}\caja{celeste}{azul}{dashed}{161\,\textsuperscript{c}}{41}\caja{verde}{verdeb}{solid}{165}{42}\caja{celeste}{azul}{dashed}{177\,\textsuperscript{c}}{45}\caja{verde}{verdeb}{solid}{189}{48}\caja{celeste}{azul}{dashed}{201\,\textsuperscript{c}}{51}\caja{celeste}{azul}{dashed}{209\,\textsuperscript{c}}{53}\caja{verde}{verdeb}{solid}{213}{54}\caja{celeste}{azul}{dashed}{217\,\textsuperscript{c}}{55}\caja{verde}{verdeb}{solid}{237}{60}\caja{celeste}{azul}{dashed}{249\,\textsuperscript{c}}{63}\caja{verde}{verdeb}{solid}{253}{64}\caja{celeste}{azul}{dashed}{273\,\textsuperscript{c}}{69}\caja{verde}{verdeb}{solid}{285}{72}\caja{celeste}{azul}{dashed}{297\,\textsuperscript{c}}{75}\caja{verde}{verdeb}{solid}{301}{76}\caja{verde}{verdeb}{solid}{309}{78}\caja{verde}{verdeb}{solid}{381}{96}\caja{verde}{verdeb}{solid}{413}{104}\caja{verde}{verdeb}{solid}{429}{108}\caja{verde}{verdeb}{solid}{453}{114}\caja{verde}{verdeb}{solid}{525}{132}\caja{verde}{verdeb}{solid}{573}{144}\caja{verde}{verdeb}{solid}{589\,\textsuperscript{e}}{148}\caja{verde}{verdeb}{solid}{621\,\textsuperscript{e}}{156}\caja{verde}{verdeb}{solid}{669}{168}\caja{verde}{verdeb}{solid}{717}{180}\caja{verde}{verdeb}{solid}{749\,\textsuperscript{e}}{188}\caja{verde}{verdeb}{solid}{781\,\textsuperscript{e}}{196}\caja{verde}{verdeb}{solid}{813\,\textsuperscript{e}}{204}\caja{verde}{verdeb}{solid}{861}{216}\caja{verde}{verdeb}{solid}{893}{224}\caja{verde}{verdeb}{solid}{957}{240}\caja{verde}{verdeb}{solid}{973}{244}\caja{verde}{verdeb}{solid}{989\,\textsuperscript{e}}{248}\caja{verde}{verdeb}{solid}{1005}{252}\caja{verde}{verdeb}{solid}{1085}{272}\caja{verde}{verdeb}{solid}{1101\,\textsuperscript{e}}{276}\caja{verde}{verdeb}{solid}{1133}{284}\caja{verde}{verdeb}{solid}{1149}{288}\caja{verde}{verdeb}{solid}{1197\,\textsuperscript{e}}{300}\caja{verde}{verdeb}{solid}{1245}{312}\caja{verde}{verdeb}{solid}{1293\,\textsuperscript{e}}{324}\caja{verde}{verdeb}{solid}{1309}{328}\caja{verde}{verdeb}{solid}{1357\,\textsuperscript{e}}{340}\caja{verde}{verdeb}{solid}{1389}{348}\caja{verde}{verdeb}{solid}{1437}{360}\caja{verde}{verdeb}{solid}{1485\,\textsuperscript{e}}{372}\caja{verde}{verdeb}{solid}{1501\,\textsuperscript{e}}{376}\caja{verde}{verdeb}{solid}{1533}{384}\caja{verde}{verdeb}{solid}{1581\,\textsuperscript{e}}{396}\caja{verde}{verdeb}{solid}{2453}{614}\caja{verde}{verdeb}{solid}{3045}{762}\par}
+
+
+\textbf{Author notes.}
+
+\textbf{a.} latenights054, \emph{52 book Ramsey certificates}, 20 December 2026 {[}17{]}. We found the same values later and independently.
+
+\textbf{b.} 9vhwud-max, \emph{book-ramsey-certificates}, 17 December 2026 {[}18{]}, and later latenights054 {[}17{]}.
+
+\textbf{c.} G. Exoo, H. Harborth and I. Mengersen, 1991, Corollary 3 {[}7{]}.
+
+\textbf{d.} The lower bound is ours. The upper bound, \(R(B_a,B_{a+4})\le4a+9\) for \(a\ne66\), is due to Truth Mines {[}6{]}; their Lean proof is included, adapted to another version of the library and with its license.
+
+\textbf{e.} Theorem 3 applied to matrices that already existed, according to the tables of Ðoković and others {[}12{]}. The step from those matrices to the value is ours; these 13 cases are neither in Lean nor recounted one by one.
+
+\textbf{f.} Proved here in Lean. We could not read in full the 2002 article of Lortz and Mengersen {[}8{]}, which deals with these sizes, and for that reason we do not present them as ours.
+
+For \(n=66\) we only know that \(R(K_{2,66},K_{2,66})\) is 261 or 262 (Theorem 6). The comparison with the literature was made case by case up to 29 December 2026. Not having found an earlier source does not prove that none exists. In particular, we could not read in full the 2002 article {[}8{]} or the 1999 thesis of Lortz {[}9{]}.
+
+\section*{Theorems with which we solved values}
+
+\textbf{Theorem 1 (*). Two blocks with a small difference.} Let \(1\le a\le b\), \(m=a+b\), \(d=b-a\), and let \(A=-A\subset\mathbb Z_m\setminus\{0\}\) and \(B\subset\mathbb Z_m\) with \(|B|=a\). Let \(P\) be the sequence with \(P(0)=2|A|-m+1\) and signs \(+1\) on \(A\) and \(-1\) off it, and let \(Q\) be the sequence of signs of \(B\). The coloring by two complementary blocks given by \(A\) and \(B\) avoids the red book \(B_a\) and the blue book \(B_b\) if and only if the autocorrelations satisfy \(C_P(j)+C_Q(j)\le0\) for all \(j\ne0\). In that case \(2(a+b)+1\le R(B_a,B_b)\le2(a+b)+2\), and the value is \(2(a+b)+1\) if \(d=0\) and some prime \(p\equiv3\pmod4\) divides \(4b+1\) exactly once; if \(d=1\); if \(d=2\) and \(b\ne6\); if \(d=3\) and \(b-1\) is not a square; or if \(d=4\), \(b\) is even and \(b\ne70\).
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Whose it is.} The two-block criterion is due to Ardila and to Henriksson {[}3, 4, 5{]}. The upper bounds are due to Rousseau and Sheehan {[}1{]} (\(d=0,1\)), to Dai and Lin {[}2{]} (\(d=2\)) and to Ardila {[}3, 4{]} (\(d=3,4\)). Ours: the single statement with two sequences, and the solutions.
+\item
+  \emph{Verification.} Lean, \texttt{TeoremaGeneral.lean}, for all \(a\le b\), with the 65 cases; recount of every edge with \texttt{verify\_books.py}.
+\item
+  \textbf{With this theorem we have solved:} 65 pairs of books: 36 green, from 125 to 435, and 29 blue that already had an author. To apply the theorem one has to find \(A\) and \(B\); we searched for them with S1N.
+\end{itemize}
+
+\textbf{Theorem 2 (*). Difference four with \(b\) odd.} \(R(B_{33},B_{37})=141\).
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Whose it is.} The upper bound is due to Truth Mines {[}6{]}. Ours is the coloring of 140 points.
+\item
+  \emph{Verification.} Lean, \texttt{Libro141.lean}, and recount with \texttt{verify\_books.py}.
+\item
+  \textbf{With this theorem we have solved:} the pair \((33,37)\), value 141. It is different from the pairs \((35,35)\) and \((34,36)\), which also give 141.
+\end{itemize}
+
+\textbf{Theorem 3 (*). Two Hadamard matrices give the value.} If there exist a skew Hadamard matrix (\(H+H^{\mathsf T}=2I\)) and a symmetric one, both of order \(n\), with \(n\ge4\) a multiple of 4, then \(4n-3\le R(K_{2,n},K_{2,n})\le4n-2\). If moreover some prime \(r\equiv3\pmod4\) divides \(4n-3\) exactly once, the value is \(4n-3\). Both matrices exist if \(n=2^i(q+1)\), with \(q\equiv3\pmod4\) a prime power, and if \(n=2^i\), \(i\ge2\). In particular, \textbf{\(R(K_{2,n},K_{2,n})=4n-3\) for infinitely many multiples of four}: for example, \(n=q+1\) with \(q\) prime, \(q\equiv23\pmod{36}\), and \(n=2^{110t+6}\). Moreover, with a theorem of Verma {[}23{]}, for each odd \(v\) there are infinitely many \(t\) with \(R(K_{2,n},K_{2,n})=4n-3\), \(n=2^tv\).
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Whose it is.} The upper bound is due to Exoo, Harborth and Mengersen {[}7{]}. The matrices are due to Paley {[}10{]} and to Wallis, who constructed these pairs and their products in 1971 {[}11{]}. Ours: the coloring of \(4(n-1)\) points obtained from such a pair, and the conclusion for infinitely many multiples of four. The consequence of Verma's theorem was proposed by the assistant OpenAI GPT. For \(n\) odd, the existence of infinitely many already follows from {[}7{]}. It also follows from {[}7{]} that there are infinitely many multiples of four with the other value, \(4n-2\).
+\item
+  \emph{Verification.} Lean, \texttt{Hadamard.lean}, \texttt{Doblado.lean}, \texttt{General.lean}, \texttt{ValoresFormula.lean}, \texttt{Par76.lean}; recount with \texttt{verify\_k2n.py}. Lean covers the lower bound and the equality under the condition on the prime; the general bound \(4n-2\) is cited from {[}7{]}. The consequence of Verma's theorem, by hand.
+\item
+  \textbf{With this theorem we have solved:} \(n=48\), 60, 64, 72, 76, 96, 104, 108, 132, 144, 168, 180, 216, 224, 240, 244, 252, 272, 284, 288, 312, 328, 348, 360 and 384, without searching for colorings. The matrices in the tables of {[}12{]} also give the 13 cases of note e.
+\end{itemize}
+
+\textbf{Theorem 4 (*). A design gives the value.} Let \(Q\) be symmetric of order \(k\), with zero diagonal and \(\pm1\) elsewhere, \(Q^2=kI-J\) and \(Q\mathbf 1=0\), and let \(F\) have entries \(\pm1\) with \(FF^{\mathsf T}=F^{\mathsf T}F=(k-1)I+J\). Then \(R(K_{2,k+1},K_{2,k+1})\ge4k+1\). It applies when \(k=2s^2+2s+1\) is a prime power and \(s\) is an odd prime power.
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Whose it is.} The design is due to Brouwer, 1983 {[}13{]}. The step from the design to the coloring was proposed by the assistant OpenAI GPT during this work. The upper bound is from {[}7{]}.
+\item
+  \emph{Verification.} Lean, \texttt{Mixta.lean}, \texttt{Brouwer.lean}, \texttt{V453.lean}, \texttt{V2453.lean}, \texttt{V3045.lean}: the lower bound assuming the matrices as given, and the three values in full; recount with \texttt{verify\_k2n.py}.
+\item
+  \textbf{With this theorem we have solved:} \(n=114\), 614 and 762, with values 453, 2453 and 3045.
+\end{itemize}
+
+\textbf{Theorem 5 (*). Four circulant blocks.} Let \(\Gamma\) be a finite commutative group of order \(k-1\ge2\). If \(f,g,h:\Gamma\to\{\pm1\}\) have sum 0, \(f\) is even and their autocorrelations satisfy \(C_f+2C_g+C_h\le-4\) away from 0, then \(R(K_{2,k+1},K_{2,k+1})\ge4k+1\).
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Whose it is.} Bordered arrays of four blocks are a known technique for Hadamard matrices. We did not find this inequality or its use here published. The upper bound is from {[}7{]}.
+\item
+  \emph{Verification.} Lean, \texttt{Ruedas.lean}, \texttt{Valores.lean}; recount with \texttt{verify\_k2n.py}.
+\item
+  \textbf{With this theorem we have solved:} \(n=78\), value 309; and again \(n=60\), value 237.
+\end{itemize}
+
+\textbf{Theorem 6 (*). Two sequences with complementary supports.} Let \(\Gamma\) be commutative of order \(k\) and \(A,B,P,Q:\Gamma\to\{0,\pm1\}\), with \(A\) and \(P\) even and \(A\) and \(B\) of sum 0. The supports of \(A\) and \(P\) are complementary, and so are those of \(B\) and \(Q\). If \(C_A+C_B+C_P+C_Q\le0\) away from 0 and \(C_A+C_B\le C_P+C_Q\) everywhere, then \(R(K_{2,k+1},K_{2,k+1})\ge4k+1\).
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Whose it is.} For \(\Gamma=\mathbb Z_k\) with \(k\) odd this is not a new form: up to a normalization it is equivalent to two circulant blocks of order \(2k\), a known construction. The upper bound is from {[}7{]}.
+\item
+  \emph{Verification.} Lean, \texttt{RecetaF.lean}, \texttt{ValoresF.lean}, \texttt{V261.lean}.
+\item
+  \textbf{With this theorem we have solved:} \(n=34\) and 36, values 133 and 141; \(n=18\), 20 and 24 (gray); and the bound \(R(K_{2,66},K_{2,66})\ge261\).
+\end{itemize}
+
+\textbf{Individual cases.} \(n=42\) and \(n=54\), values 165 and 213, were found by a direct search for a coloring. The upper bound is from {[}7{]}. They are in Lean, \texttt{K2n133\_141\_165.lean} and \texttt{V213.lean}, and recounted with \texttt{verify\_k2n.py}.
+
+\section*{Theorems on the shape of the solutions}
+
+These theorems did not by themselves give new values. They explain the shape of the solutions or which routes cannot work. All of them carry \textbf{(*)}. They concern \(K_{2,n}\). Other results, on the shape of the colorings that avoid two books, will be presented separately, in an article in preparation {[}22{]}.
+
+{\def\LTcaptype{none} % do not increment counter
+{\footnotesize\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{4pt}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.09}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.37}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.29}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.25}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What it says
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Whose it is
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verification
+\end{minipage} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+K1--K10 & Criterion, rigidity and limits of the constructions with circulant blocks for \(K_{2,n}\). For 189, 253 and 285 there is no coloring with row sums \(\pm1\) and a group that fixes four points and moves the others freely. & K4 follows from known facts; K9 and K10 are ideas of the assistants OpenAI Codex and GPT & Parts in Lean, \texttt{Ruedas.lean}, \texttt{Muro.lean}, \texttt{Filas.lean} \\
+G & One construction for \(K_{2,n}\) is equivalent to a signed tournament of order \(k=2t^2+1\) with orthogonal rows. & The size is due to Stewart {[}19{]}; orders 4 to 10, to Lundgren and others {[}20{]}; the block form, to Craigen {[}21{]}; ours, the equivalence & Lean, \texttt{Torneo.lean} \\
+S & A certain product construction, without loose points, cannot work if \(a\) is odd. & Proved by the assistant GPT; we found no antecedent & Lean, \texttt{SinSueltos.lean} \\
+\end{longtable}}
+}
+
+The proofs are in {[}D{]}.
+
+\section*{What we do not know}
+
+We do not have a formula that gives \(R(B_a,B_b)\) for every size. We do not know whether \(R(K_{2,n},K_{2,n})=4n-3\) for infinitely many \(n\equiv2\pmod4\): there we only have individual cases, the seven green ones 34, 42, 54, 78, 114, 614 and 762, and the gray one 18. For books, the first case of difference 1 that we have not solved is \(R(B_{75},B_{76})\), 302 or 303. Nor do we know which of the theorems marked (*) are original. We welcome any missing antecedent and will cite it in the next version.
+
+\section*{Availability and statement}
+
+The package contains this document and {[}D{]} in Spanish and in English, the Lean files, the colorings and two checking programs that do not use Lean. The 36 green values of Theorem 1 were announced before in {[}14{]} and in the notes cited there. The work was done with S1N, an artificial intelligence system for optimization created by the author; the search code is not included. The assistants Claude and OpenAI Codex (GPT) were also used in the searches, the proofs, the checks and the writing. The author directed the work and is responsible for its content. No outside person has reviewed these results yet.
+
+{\small\raggedright \section*{References}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  C. C. Rousseau and J. Sheehan, \emph{On Ramsey numbers for books}, J. Graph Theory 2 (1978), 77--87. \href{https://doi.org/10.1002/jgt.3190020110}{doi:10.1002/\allowbreak{}jgt.3190020110}
+\item
+  L. Dai and Q. Lin, \emph{Book Ramsey numbers via algebraic constructions} (2026). \href{https://arxiv.org/abs/2606.07214}{arXiv:2606.07214}
+\item
+  D. Ardila, \emph{Unconditional infinite families of diagonal and off-diagonal book Ramsey numbers} (2026). \href{https://github.com/nihilist-narwhal/book-ramsey-diag}{book-ramsey-diag: github.com/\allowbreak{}nihilist-narwhal/\allowbreak{}book-ramsey-diag}
+\item
+  D. Ardila, \emph{Sharp bounds, universal partial-spread families, and extremal dichotomies for off-diagonal book Ramsey numbers} (2026). \href{https://github.com/nihilist-narwhal/book-ramsey-offdiag}{book-ramsey-offdiag: github.com/\allowbreak{}nihilist-narwhal/\allowbreak{}book-ramsey-offdiag}
+\item
+  A. Henriksson, \emph{Two cyclic blocks for book Ramsey numbers at gaps five and six} (2026). \href{https://doi.org/10.5281/zenodo.25566059}{doi:10.5281/\allowbreak{}zenodo.25566059}
+\item
+  Truth Mines (tomato414941), \emph{Classify gap-four book Ramsey obstructions on 4a+9 vertices} (2026). \href{https://github.com/tomato414941/truth-mines/pull/249}{PR 249: github.com/\allowbreak{}tomato414941/\allowbreak{}truth-mines/\allowbreak{}pull/\allowbreak{}249}
+\item
+  G. Exoo, H. Harborth and I. Mengersen, \emph{On Ramsey numbers of \(K_{2,n}\)}, SIAM (1991), 207--211.
+\item
+  R. Lortz and I. Mengersen, \emph{On the Ramsey numbers \(r(K_{2,n-1},K_{2,n})\) and \(r(K_{2,n},K_{2,n})\)}, Utilitas Math. 61 (2002), 87--95.
+\item
+  R. Lortz, \emph{Über Ramseyzahlen vollständiger bipartiter Graphen}, TU Braunschweig (1999). \href{https://d-nb.info/959597964}{DNB: d-nb.info/\allowbreak{}959597964}
+\item
+  R. E. A. C. Paley, \emph{On orthogonal matrices}, J. Math. Phys. 12 (1933), 311--320. \href{https://doi.org/10.1002/sapm1933121311}{doi:10.1002/\allowbreak{}sapm1933121311}
+\item
+  J. Wallis, \emph{Amicable Hadamard matrices}, J. Combin. Theory Ser. A 11 (1971), 296--298. \href{https://doi.org/10.1016/0097-3165\%2871\%2990056-2}{doi:10.1016/\allowbreak{}0097-3165(71)90056-2}
+\item
+  D. Ž. Ðoković, I. S. Kotsireas, K. Kumar, P. Ó Catháin and J. Seberry, \emph{Skew and symmetric Hadamard matrices} (2026). \href{https://arxiv.org/abs/2612.12658}{arXiv:2612.12658}
+\item
+  A. E. Brouwer, \emph{An infinite series of symmetric designs}, Mathematisch Centrum, ZW 202/83 (1983). \href{https://ir.cwi.nl/pub/6553/6553D.pdf}{CWI: ir.cwi.nl/\allowbreak{}pub/\allowbreak{}6553/\allowbreak{}6553D.pdf}
+\item
+  J. L. Linares O., \emph{A unified criterion for book Ramsey numbers and 36 new values} (2026). \href{https://doi.org/10.5281/zenodo.25735838}{doi:10.5281/\allowbreak{}zenodo.25735838}
+\item
+  L. de Moura and S. Ullrich, \emph{The Lean 4 theorem prover and programming language}, CADE 28 (2021), 625--635. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/\allowbreak{}978-3-030-79876-5\_37}
+\item
+  The mathlib Community, \emph{The Lean mathematical library}, CPP (2020), 367--381. \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/\allowbreak{}3372885.3373824}
+\item
+  latenights054, \emph{52 book Ramsey certificates and a Hadamard criterion at gap three} (20 December 2026). \href{https://doi.org/10.5281/zenodo.25462864}{doi:10.5281/\allowbreak{}zenodo.25462864}
+\item
+  9vhwud-max, \emph{book-ramsey-certificates} (17 December 2026). \href{https://github.com/9vhwud-max/book-ramsey-certificates}{GitHub: github.com/\allowbreak{}9vhwud-max/\allowbreak{}book-ramsey-certificates}
+\item
+  D. J. Stewart, thesis, University of Colorado at Denver (2005), § 3.3.
+\item
+  J. R. Lundgren, K. B. Reid, S. Severini and D. J. Stewart, Australas. J. Combin. 34 (2006), 247--260. \href{https://arxiv.org/abs/math/0409474}{arXiv:math/\allowbreak{}0409474}
+\item
+  R. Craigen, Des. Codes Cryptogr. 5 (1995), 199--216.
+\item
+  J. L. Linares O., \emph{A matrix equation for book Ramsey numbers}, in preparation.
+\item
+  H. Verma, \emph{Skew and symmetric Hadamard matrices with a prescribed odd part} (2026). \href{https://arxiv.org/abs/2612.27940}{arXiv:2612.27940}
+\end{enumerate}
+}
+\end{document}

@@ -1,0 +1,281 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,longtable,array,calc,tikz}
+\usepackage[margin=0.95in,top=0.8in,bottom=0.85in,footskip=0.4in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\pdfstringdefDisableCommands{\let\(\empty\let\)\empty}\hypersetup{unicode,pdftitle={Demostraciones para los números de Ramsey de K(2,n)},pdfauthor={Juan Luis Linares O.}}
+\definecolor{rojo}{HTML}{C0322B}\definecolor{azul}{HTML}{2F5FA8}\definecolor{verde}{HTML}{CDEBCB}\definecolor{verdeb}{HTML}{2E7D32}\definecolor{celeste}{HTML}{DCE8F8}\definecolor{gris}{HTML}{E4E4E4}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}\DeclareUnicodeCharacter{2082}{\ensuremath{_2}}\DeclareUnicodeCharacter{2212}{\ensuremath{-}}\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\newcounter{none}\newcommand{\real}[1]{#1}\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\newcommand{\pandocbounded}[1]{#1}\newcommand{\fuente}[1]{{\small\color{black!65}#1\par}}
+\newcommand{\caja}[5]{\tikz[baseline=(n.base)]{\node[draw=#2,#3,line width=.6pt,fill=#1,rounded corners=1.5pt,inner xsep=2pt,inner ysep=2.5pt,align=center,minimum width=1.52cm,font=\scriptsize] (n) {\textbf{#4}\\#5};}\hspace{2pt}\allowbreak}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 2pt}\setlength{\emergencystretch}{4em}\setlength{\LTleft}{0pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Demostraciones para los números de Ramsey de $K_{2,n}$\par}\vspace{9pt}
+{\large Juan Luis Linares O.}\\[2pt]
+{\small\href{https://orcid.org/0009-0007-6510-8409}{ORCID 0009-0007-6510-8409}}\\[4pt]
+Versión 1, 29 de diciembre de 2026
+\end{center}
+Este suplemento acompaña a «Teoremas y valores exactos para números de Ramsey de libros y de \(K_{2,n}\)» y reúne las demostraciones sobre \(K_{2,n}\). Los nombres en letra de máquina son los de los teoremas en los archivos de Lean. Donde no se nombra Lean, la prueba es la del texto. Las citas y la autoría de cada parte están en el documento principal.
+
+\section*{\texorpdfstring{Parte 1. \(R(K_{2,n},K_{2,n})\) con matrices de Hadamard y diseños}{Parte 1. R(K\_\{2,n\},K\_\{2,n\}) con matrices de Hadamard y diseños}}
+
+En esta parte y en las dos que siguen, un \(K_{2,n}\) de un color es el que tiene todas sus aristas de ese color, y \(R(K_{2,n},K_{2,n})\) es el menor \(N\) tal que toda coloración de \(K_N\) en dos colores contiene uno.
+
+\subsection*{Los múltiplos de 4}
+
+\textbf{Teorema.} Sea \(q\equiv3\pmod4\) una potencia de primo, \(i\ge0\) y \(n=2^i(q+1)\); o bien \(n=2^i\) con \(i\ge2\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(R(K_{2,n},K_{2,n})\ge4n-3\).
+\item
+  Si un primo \(r\equiv3\pmod4\) divide a \(4n-3\) exactamente una vez, \(R(K_{2,n},K_{2,n})=4n-3\).
+\item
+  Hay infinitos múltiplos de 4 con valor exacto por fórmula: \(R(K_{2,q+1},K_{2,q+1})=4q+1\) para todo primo \(q\equiv23\pmod{36}\), y \(R(K_{2,n},K_{2,n})=4n-3\) para \(n=2^{110t+6}\), \(t\ge0\).
+\item
+  \textbf{Para casi todos los primos} \(q\equiv3\pmod4\) (densidad 1 entre ellos), \(R(K_{2,q+1},K_{2,q+1})=4q+1\).
+\end{enumerate}
+
+\textbf{Alcance.} «Infinitos» se dice sólo de los múltiplos de 4. Para \(n\) impar la igualdad ya está en el corolario 3 de Exoo, Harborth y Mengersen (1991); por ejemplo, \(n=2^{6j+3}+1\) da \(4n-4=2^{6j+3}(3+1)\) y \(4n-3\equiv6\pmod9\): \(n=9,513,32769,\dots\) Ese corolario no toca los múltiplos de 4: ahí \(4n-4\equiv4\pmod8\) y cada factor permitido es múltiplo de 4, así que no sobra ningún 2 (\(t=0\)) y su cota es a lo más \(4n-4\). Para \(n\equiv2\pmod4\) se conocían infinitos valores con \(R=4n-2\) (corolario 1, \(4n-3\) primo) y el caso suelto \(R=21\), \(n=6\) (figura de la p. 210).
+
+En particular \(R=189\), 237, 253, 285 y 301 para \(n=48,60,64,72,76\) (el 301 usa otra pareja de matrices).
+
+\textbf{Con las matrices ya conocidas.} Basta que existan una matriz de Hadamard torcida y una simétrica de orden \(n\), sin relación entre ellas. El censo arXiv 2612.12658 (diciembre de 2026) da 404 y 428 como primeros órdenes sin resolver. Por lo tanto, \textbf{la conjetura \(4n-3\le R\le4n-2\) vale para todo múltiplo de 4 hasta 400}: 41 valores son exactos (\(4n-3\)) por la regla de dos cuadrados, 33 son \(4n-2\) porque \(4n-3\) es potencia de primo (ya sabido), y 26 quedan entre los dos por estos criterios. Depende del censo; en Lean están los de fórmula, el 301 y, por la parte 3, \(n=20\), 24 y 36.
+
+\textbf{Toda parte impar} (propuesta por el asistente GPT)\textbf{.} Verma (arXiv 2612.27940, teorema 1.1) da las dos matrices de orden \(2^tv\) para todo \(v\) impar y todo \(t\) grande. Entonces \textbf{para cada \(v\) impar hay infinitos \(t\) con \(R(K_{2,n},K_{2,n})=4n-3\), \(n=2^tv\).} \emph{Prueba.} Para \(v\ge3\), \(2v-3\equiv3\pmod4\) y algún primo \(r\equiv3\pmod4\) lo divide con exponente impar \(a\). Si \(t\equiv-1\pmod{\varphi(r^{a+1})}\), \(4\cdot2^tv-3\equiv2v-3\pmod{r^{a+1}}\) y el exponente se conserva: \(4n-3\) no es suma de dos cuadrados. Para \(v=1\), el punto 3. \hfill\(\blacksquare\) A mano, sobre un artículo de diciembre de 2026.
+
+\subsection*{Demostración}
+
+\textbf{Paso 1, la receta.} \(k=n-1\). \(P\) de \(k\times k\): \(P^{\mathsf T}=-P\), \(\pm1\) fuera de la diagonal, filas de suma 0, \(PP^{\mathsf T}=kI-J\). \(E\) simétrica de \(\pm1\) con \(E^2=(k+1)I-J\).
+
+\[U=\begin{pmatrix}0&P\\-P&0\end{pmatrix},\quad V=\begin{pmatrix}E&I\\I&-E\end{pmatrix},\quad M=\begin{pmatrix}U+V&U-V\\U-V&U+V\end{pmatrix}.\]
+
+\(M\) es simétrica, de \(\pm1\), con filas de suma 0. \(M^2\) tiene bloques \(2U^2+2V^2\) y \(2U^2-2V^2\): los productos cruzados se cancelan. \(U^2=I_2\otimes(kI-J)\) y \(V^2=I_2\otimes((k+2)I-J)\), y fuera de la diagonal \(M^2\) sólo tiene 0 y \(-4\). Dos filas de suma 0 y producto \(\le0\) tienen a lo más \(k\) columnas \((+,+)\) y \(k\) columnas \((-,-)\). Quitar las columnas de los dos vértices sólo puede bajar ambas cuentas. \textbf{Lean:} \texttt{core\_lower}.
+
+\textbf{Paso 2, los cuerpos.} \(\chi\) es el carácter cuadrático del cuerpo de \(q\) elementos y \(\chi(-1)=-1\). Sirven \(P_{xy}=\chi(y-x)\) y \(E_{xy}=\chi(x+y)+[x+y=0]\). Todo sale de \(\sum_z\chi(z+a)\chi(z+b)=q[a=b]-1\). En \(E^2\), los dos términos sueltos son \(\chi(y-x)+\chi(x-y)=0\). \textbf{Lean:} \texttt{chi\_two}, \texttt{field\_lower}.
+
+\textbf{Paso 3, el doblado.} Si \(H\) es de Hadamard torcida y \(S\) simétrica, de orden \(n\), también lo son, de orden \(2n\), \(\begin{pmatrix}H&H\\-H^{\mathsf T}&H^{\mathsf T}\end{pmatrix}\) y \(\begin{pmatrix}S&S\\S&-S\end{pmatrix}\). Se parte de la pareja de Paley o de la de orden 1; cada una se normaliza por su lado con signos en filas y columnas a la vez, que conservan la torcedura y la simetría; se quitan la primera fila y la primera columna, y al núcleo de \(H\) se le resta \(I\): quedan \(P\) y \(E\). \textbf{Lean:} \texttt{pair\_double}, \texttt{pair\_paley}, \texttt{pair\_lower}, \texttt{main\_lower}.
+
+\textbf{Paso 4, el tope.} Si en \(4k+1\) puntos no hubiera \(K_{2,k+1}\) de un color, habría una matriz de conferencia simétrica de orden \(4k+2\), y \(4k+1\) sería suma de dos cuadrados; un primo \(r\equiv3\pmod4\) que lo divide una sola vez lo impide. \textbf{Lean:} \texttt{upper}, \texttt{main\_exact}.
+
+\textbf{Paso 5, infinitos.} Si \(q=36m+23\), \(4q+1=3(48m+31)\) y 3 no divide a \(48m+31\). Por Dirichlet hay infinitos primos así. \textbf{Lean:} \texttt{prime\_family}, \texttt{infinitely\_many}. Si \(n=2^{110t+6}\), \(4n-3\equiv11\pmod{121}\), porque \(2^{110}\equiv1\). \textbf{Lean:} \texttt{pow\_exact}, \texttt{infinitely\_many\_even}.
+
+\textbf{Paso 6, casi todos (a mano).} Para un primo \(r\equiv3\pmod4\), los primos \(q\) con \(r\) exactamente una vez en \(4q+1\) ocupan \(r-1\) de las \(r(r-1)\) clases invertibles módulo \(r^2\): densidad \(1/r\). Con varios \(r\) distintos, y con la clase de \(q\) módulo 4, las condiciones son independientes (teorema chino y primos en progresiones). La densidad de los \(q\) que fallan para todo \(r\le y\) es \(\prod(1-1/r)\), que tiende a 0 porque \(\sum1/r\) sobre \(r\equiv3\pmod4\) diverge. \hfill\(\blacksquare\)
+
+\subsection*{Qué tan rápido}
+
+{\def\LTcaptype{none} % do not increment counter
+{\footnotesize\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{4pt}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.25}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.25}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.25}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.25}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Primos \(q\equiv3\) (mód 4) hasta
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+exacto \(4q+1\) (no es suma de dos cuadrados)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+exacto \(4q+2\) (\(4q+1\) potencia de primo, ya sabido)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+sin decidir por estos dos criterios
+\end{minipage} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1.000 & 53 \% & 21 \% & 26 \% \\
+100.000 & 65 \% & 11 \% & 24 \% \\
+3.000.000 & 69 \% & 9 \% & 23 \% \\
+\end{longtable}}
+}
+
+El límite es 100 \%, pero se acerca muy despacio. «Sin decidir» no es «desconocido»: \(q=11\) cae ahí y \(R=46\) por el grafo de Mathon de 45 puntos.
+
+\subsection*{Los pares que no son múltiplos de 4}
+
+Ahí \(k=n-1\equiv1\pmod4\) y, desde \(n=6\), la matriz \(E\) no puede existir. Hace falta otra pareja.
+
+\textbf{El principio común.} Sean \(U\), \(V\) simétricas de orden \(2k\), con \(U+V\) y \(U-V\) de \(\pm1\) y filas de \(U\) de suma 0. Si \((U^2+V^2)_{xy}\le0\) para \(x\ne y\) y \(U^2\le V^2\) en toda casilla, hay una coloración de \(4k\) puntos sin \(K_{2,k+1}\) de un color. \emph{Prueba.} La misma cuenta del paso 1. \hfill\(\blacksquare\) \textbf{Lean:} \texttt{two\_blocks}. Contiene las dos recetas.
+
+\textbf{Teorema} (hallado por el asistente GPT)\textbf{.} Si hay un núcleo simétrico de conferencia \(Q\) de orden \(k\) (diagonal 0, \(\pm1\) en lo demás, \(Q^2=kI-J\)) y una matriz \(F\) de \(\pm1\) con \(FF^{\mathsf T}=F^{\mathsf T}F=(k-1)I+J\), entonces \(R(K_{2,k+1},K_{2,k+1})\ge4k+1\).
+
+\emph{Prueba.} \(U=\begin{pmatrix}Q&0\\0&-Q\end{pmatrix}\) y \(V=\begin{pmatrix}I&F\\F^{\mathsf T}&-I\end{pmatrix}\) dan \(U^2=I_2\otimes(kI-J)\) y \(V^2=I_2\otimes(kI+J)\). \hfill\(\blacksquare\) \textbf{Lean:} \texttt{mixed\_lower}, \texttt{design\_lower}; con el diseño de Brouwer, \texttt{brouwer\_lower}, que supone dadas las dos partes de una matriz de Hadamard de orden \(2s+2\); los tres valores de la tabla están completos en Lean.
+
+\(F\) pide que \(2k-1\) sea un cuadrado, o sea \(k=2s^2+2s+1\). Con \(s\) potencia de primo impar, \(F=J-2N\) sale del diseño de Brouwer de parámetros \((k,s^2,s(s-1)/2)\); si \(k\) es potencia de primo, \(Q\) es de Paley.
+
+{\def\LTcaptype{none} % do not increment counter
+{\footnotesize\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{4pt}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.07}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.09}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.09}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.11}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.12}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.52}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+\(s\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(k\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(n\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(4n-3\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Valor
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Cómo
+\end{minipage} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+7 & 113 & 114 & \(3\cdot151\) & 453, exacto & Lean, \texttt{ramsey\_K2\_114\_eq\_453} \\
+17 & 613 & 614 & \(11\cdot223\) & 2453, exacto & Lean, \texttt{ramsey\_K2\_614\_eq\_2453} \\
+19 & 761 & 762 & \(3\cdot5\cdot7\cdot29\) & 3045, exacto & Lean, \texttt{ramsey\_K2\_762\_eq\_3045} \\
+\end{longtable}}
+}
+
+No se sabe si hay infinitos \(s\) así: pide que \(s\) y \(2s^2+2s+1\) sean a la vez potencias de primo.
+
+\section*{Parte 2. Las ruedas}
+
+\subsection*{Punto de partida}
+
+Rojo y azul sobre \(4k\) puntos, sin dos puntos con \(k+1\) vecinos comunes de un color. Existe si y sólo si \(R(K_{2,k+1},K_{2,k+1})\ge4k+1\). \(S\) = rojo − azul, \(s\) = sumas de fila. \textbf{Pareja:} todo \(s_x=\pm1\). Entonces \(M=S-\mathrm{diag}(s)\) es de \(\pm1\), simétrica, y cada fila suma 0.
+
+\subsection*{K1. La condición}
+
+Una coloración es \emph{buena} si no hay dos puntos con \(k+1\) vecinos comunes de un mismo color. Una coloración pareja es buena si y sólo si \(M^2\le0\) fuera de la diagonal.
+
+\emph{Prueba.} \(4\,\mathrm{rojo}(x,y)=4k-2+s_x+s_y-2S_{xy}+(S^2)_{xy}\) y el azul igual con los tres términos del medio cambiados de signo. Buena es \(|s_x+s_y-2S_{xy}|+(S^2)_{xy}\le2\). Con \(s=\pm1\) se revisan los ocho casos y queda \((M^2)_{xy}=(S^2)_{xy}-(s_x+s_y)S_{xy}\le0\). \hfill\(\blacksquare\) Sin «pareja» falla la suficiencia: con todo rojo, \(M=J-4kI\) y \(M^2=-4k\) fuera de la diagonal, y es mala. \textbf{Para toda coloración}, con \(u=(s_x+s_y)S_{xy}\): es buena si y sólo si \((M^2)_{xy}\le\min(0,\,4-2u)\). \emph{Prueba.} La condición es \(|u-2|+(M^2)_{xy}+u\le2\); se separa \(u\le2\) de \(u>2\). \hfill\(\blacksquare\) Así \(M^2\le0\) es siempre necesario. \textbf{Lean} (hacia la coloración): \texttt{lower\_of\_matrix}.
+
+\subsection*{K2. El mapa de holguras}
+
+\(M^2=4(kI-G)=4L\): \(G\) (el mapa de holguras) tiene enteros \(\ge0\) y toda fila suma \(k\). \(F=(M+J)/2\) es de 0 y 1, sus filas suman \(2k\) y \(F^2=L+kJ\).
+
+\emph{Prueba.} La diagonal de \(M^2\) es \(4k\) y \(M\mathbf1=0\). Las entradas de \(M^2\) son múltiplos de 4: dos filas de \(\pm1\) con suma 0 y largo \(4k\) tienen producto \(\equiv4k\equiv0\pmod4\). \hfill\(\blacksquare\)
+
+\subsection*{K9. Raíz cuadrada entera = coloración (idea del asistente OpenAI Codex)}
+
+Si \(F\) es entera, simétrica, de orden \(4k\), con filas de suma \(2k\) y \(F^2=L+kJ\), \(L=kI-G\), \(G\ge0\), entonces \(F\) es de 0 y 1 y da una coloración buena de \(4k\) puntos.
+
+\emph{Prueba.} En la fila \(i\), \(\sum F(F-1)=(2k-G_{ii})-2k=-G_{ii}\le0\) y todo sumando entero \(t(t-1)\) es \(\ge0\): todos son 0. \hfill\(\blacksquare\) \textbf{Lean:} \texttt{integral\_root}.
+
+\subsection*{K3. Lo que se lee en el mapa}
+
+Toda fila de \(M\) suma 0 en cada pieza del mapa; las piezas tienen un número par de puntos. \(\prod_C|C|\,\tau(C)\) es un cuadrado. \(\det(tI+L)/t=X^2+tY^2\). Un valor propio entero de multiplicidad impar es un cuadrado.
+
+\emph{Prueba.} \(L\) anula a la indicadora de la pieza y \(\|M v\|^2=v^{\mathsf T}M^2v\). \textbf{Lean:} \texttt{kernel\_of\_square}. Sea \(H=M/2\), racional, simétrica, con \(H^2=L\). Las dos anulan a \(\ker L\), que generan las indicadoras de las piezas. El producto de los valores propios no nulos de \(L\) es \(\prod|C|\,\tau(C)\) y es el cuadrado del determinante de \(H\) en \((\ker L)^\perp\), que es racional; siendo entero, es un cuadrado perfecto. Para la tercera, \(H\mathbf1=0\), así que el polinomio característico de \(H\), de grado par \(4k\), es \(x\,q(x)\) con \(q\) racional, y \(\det(tI+L)\) es el producto de sus valores en \(i\sqrt t\) y \(-i\sqrt t\). Si \(q(i\sqrt t)=X(t)+i\sqrt t\,Y(t)\), con \(X\) e \(Y\) racionales, ese producto es \(t\,(X^2+tY^2)\). Para la última, si \(\lambda\) es entero y su espacio propio en \(L\) tiene dimensión impar \(r\), \(H\) actúa en él con \(H^2=\lambda\) y su determinante es racional; luego \(\lambda^r\) es un cuadrado, y \(\lambda\) también. \hfill\(\blacksquare\)
+
+\subsection*{K4. Criterio completo en los racionales}
+
+\emph{Antecedente:} se deduce de la clasificación de Friedland (1993) y de la transferencia de formas cuadráticas con Hasse--Minkowski, según una revisión del asistente GPT. Se presenta como corolario, no como resultado propio.
+
+\textbf{Teorema.} Sea \(Q\) racional, simétrica, semidefinida positiva; se usa el polinomio característico, y \(\mathrm{disc}\) es el determinante de Gram, sin signo, módulo cuadrados. Hay \(T\) racional simétrica con \(T^2=Q\) si y sólo si, para cada factor irreducible del polinomio de \(Q\) con raíz \(\lambda\) que no es cuadrado en \(K=\mathbb Q(\lambda)\): (i) su multiplicidad es par, \(2s\); (ii) \((-1)^s\,\mathrm{disc}_K(E_\lambda)\) es norma de \(K(\sqrt\lambda)\), con \(E_\lambda=\ker(Q-\lambda)\) sobre \(K\) y el producto escalar usual.
+
+\emph{Necesidad.} \(T\) conserva \(E_\lambda\) y ahí \(T^2=\lambda\). Si \(v\ne0\), \(v\) y \(Tv\) son independientes, el plano que generan es estable y su complemento también. Su Gram es \(\lambda\langle v,v\rangle^2-\langle v,Tv\rangle^2\), menos una norma. Se repite \(s\) veces.
+
+\emph{Suficiencia.} Si \(\lambda=\mu^2\) en \(K\), \(T=\mu\). Si no, se busca un plano \(\langle v,w\rangle\) con \(\langle w,w\rangle=\lambda\langle v,v\rangle\) y se pone \(Tv=w\), \(Tw=\lambda v\), que es simétrica.
+
+--- Dimensión 2, discriminante \(\delta\): \(-\delta=x^2-\lambda y^2\). Como \(\delta\) es positivo en todo encaje real, \(y\ne0\). Con \(v\ne0\), \(\alpha=\langle v,v\rangle\), \(e\perp v\) y \(\langle e,e\rangle=\alpha\delta\), sirve \(w=\frac xy v+\frac1y e\): \(\langle w,w\rangle=\alpha\,\frac{x^2+\delta}{y^2}=\lambda\alpha\).
+
+--- Dimensión \(2s\ge4\): sea \(v\ne0\), \(\alpha=\langle v,v\rangle\). La forma \(v^\perp\perp\alpha\langle1,-\lambda\rangle\) tiene dimensión \(\ge5\): es isótropa en todo primo finito, y en los reales es indefinida porque \(\lambda\) y \(\alpha\) son positivos en todo encaje. Por Hasse y Minkowski hay \(e\in v^\perp\) con \(\langle e,e\rangle+\alpha(x^2-\lambda y^2)=0\), no todo nulo; \(y\ne0\), porque sin él la forma es definida. Sirve \(w=(xv+e)/y\). El complemento del plano tiene dimensión \(2s-2\) y cumple (ii); se repite.
+
+Se elige una pieza por factor y se transporta por los encajes de \(K\). La suma ortogonal no cambia con Galois y es autoadjunta: su matriz en la base usual es racional y simétrica. \hfill\(\blacksquare\)
+
+Contiene las condiciones de Bruck--Ryser y de Belevitch. Junto con K9: \textbf{para un mapa que pasa K4, sólo queda exigir una raíz \(T^2=L\) con \(T+J/2\) entera.}
+
+\subsection*{K5. Piezas bipartitas}
+
+Si el mapa tiene un número impar de piezas bipartitas, \(2k\) es un cuadrado. Si tiene \(2s\), de tamaños \(c_i\), y \(2k\) no es cuadrado, \((-1)^s\prod c_i\) es norma de \(\mathbb Q(\sqrt{2k})\). Con dos: \(x^2+c_1c_2z^2=2ky^2\) tiene solución no nula.
+
+\emph{Prueba.} K4 con \(\lambda=2k\): su espacio propio tiene por base ortogonal los vectores de signos de las piezas bipartitas. \hfill\(\blacksquare\) Ejemplo: \(K_{3,3}\cup K_{3,3}\) con \(k=3\) es imposible, porque 6 no es suma de dos cuadrados.
+
+\subsection*{K6. Cuatro ruedas, para todo grupo conmutativo}
+
+\textbf{Teorema.} \(\Gamma\) conmutativo finito de orden \(k-1\), \(k\ge2\). Si \(a,b,d:\Gamma\to\{\pm1\}\) suman 0, \(a\) es par y \(P_a+2P_b+P_d\le-4\) fuera de 0 (\(P\): autocorrelación), hay una coloración buena de \(4k\) puntos. Si además \(k\ge3\) y un primo \(p\equiv3\pmod4\) divide a \(4k+1\) exactamente una vez, \(R(K_{2,k+1},K_{2,k+1})=4k+1\).
+
+\textbf{Lean:} \texttt{four\_wheels}, \texttt{exact\_wheels}; con los testigos hallados por búsqueda, \texttt{ramsey\_K2\_60\_eq\_237} y \texttt{ramsey\_K2\_78\_eq\_309}. El tope de arriba es el teorema \texttt{upper}.
+
+\subsection*{\texorpdfstring{K7. Rigidez del borde, la esquina y las sumas de bloque (\(k\) impar, \(k\ge5\))}{K7. Rigidez del borde, la esquina y las sumas de bloque (k impar, k\textbackslash ge5)}}
+
+\textbf{Teorema.} Sea una coloración pareja buena de \(4k\) puntos con un grupo \(\Gamma\) de orden \(L=k-1\) (conmutativo o no) que fija 4 puntos y mueve libremente los demás. Salvo orden: todo bloque tiene filas de suma 0; los bordes de las cuatro órbitas son \(r,-r,s,-s\) con \(r\perp s\); la esquina es \(\pm\epsilon\epsilon^{\mathsf T}\), \(\epsilon=(1,1,-1,-1)\); cada punto tiene una sola holgura dentro de su órbita, dada por una involución.
+
+\emph{Prueba.} Sean \(t_{qq'}\) la suma de fila del bloque, \(b_{uq}\) el borde, \(K\) la esquina y \(g\) las sumas de fila de \(G\) por órbita.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\sum_{q'}t_{qq'}^2+4L=4k-4g_{qq}\), o sea \(\sum t^2=4(1-g_{qq})\). \(L\) es par y los \(t\) también: o \(g_{qq}=1\) y la fila es 0, o \(g_{qq}=0\) y tiene un solo \(\pm2\).
+\item
+  Cada fila de \(M\) de un punto fijo suma 0 y \(|\sum K|\le4<2L\): cada fila de \(B=(b_{uq})\) suma 0. Dos filas de \(B\) tienen producto \(\le0\), porque \(L\cdot2>4\). Así las cuatro filas son \(\{e,-e,f,-f\}\) o \(\{e,-e,f',g'\}\), con \(e,f',g'\) ortogonales salvo signo.
+\item
+  En el segundo caso las columnas de \(B\) suman \(2,-2,0,0\): \(t\) es diagonal (es simétrica y cada fila tiene a lo más una entrada no nula), con \(\mp2\) en dos órbitas y 0 en el resto. Las filas 1 y 2 de \(B\) son opuestas y \(g_{12}\ge L-1\); como la fila de \(G\) suma \(L+1\), esos dos puntos no tienen holgura con las órbitas: \(Kb_q=-t_{qq}b_{\cdot q}\) en las filas 1 y 2. De ahí \(K_{1\cdot}=(\kappa,\kappa,-\kappa,-\kappa)\) y \(K_{2\cdot}=-K_{1\cdot}\), y \(K_{12}=\kappa=-K_{21}\): contradice la simetría.
+\item
+  En el primer caso las columnas suman 0, así que cada fila de \(t\) suma 0 y no puede tener un solo \(\pm2\): \(t=0\) y \(g_{qq}=1\). Las columnas de \(B\) son \(r,-r,s,-s\); las entradas de \(KB\) son \(\le0\) y cada fila suma 0, así que \(KB=0\), y con la simetría \(K=\pm\epsilon\epsilon^{\mathsf T}\). La holgura interior es una permutación simétrica sin puntos fijos que conmuta con \(\Gamma\): una involución. \hfill\(\blacksquare\) Para \(k\) par la cuenta deja otros cocientes (con \(t=\pm1\) y sin holgura interior): hace falta que \(k\) sea impar. Ejemplo del asistente GPT, contado aparte: con \(C\) la conferencia de Paley de orden 14, \(H=\begin{pmatrix}C+I&C-I\\C-I&-C-I\end{pmatrix}\) y \(M=H\otimes\begin{pmatrix}1&-1\\-1&1\end{pmatrix}\) dan una coloración buena de 56 puntos, con un grupo de orden 13 que fija 4 puntos (\(k=14\)). El recorrido de todos los cocientes, de \(k=5\) a 25, da lo mismo que el teorema.
+\end{enumerate}
+
+\subsection*{K8. El muro del 8}
+
+\textbf{Teorema.} En K7, si \(k\equiv3\pmod4\), entonces \(k\equiv3\pmod8\). \textbf{Así, para 189, 253 y 285 (\(k=47,63,71\)) no hay coloración pareja buena con la acción de K7}, sea cual sea el arreglo de los bloques. Los tres valores existen por la receta de la parte 1, y no hay contradicción: ahí las holguras son 0 o 1, y K7 obliga a una de al menos \(L-1\) entre dos puntos fijos.
+
+\emph{Prueba.} \(L\equiv2\pmod4\): \(\Gamma\) tiene un subgrupo de índice 2 y orden impar; sea \(\chi\) su carácter de signo. Toda involución queda fuera de ese subgrupo, y \(\chi=-1\) en ella. Al proyectar sobre \(\chi\) los puntos fijos desaparecen y queda una matriz de \(4\times4\); cada entrada es 2 por la suma de \(L/2\) signos: el doble de un impar. La diagonal de su cuadrado dice \(4\cdot(\text{suma de cuatro cuadrados impares})=4(k+1)\), y cuatro cuadrados impares suman 4 módulo 8. \hfill\(\blacksquare\) Aquí vale para todo arreglo y todo grupo. \textbf{Lean} (arreglo \((a,b,b,d)\), grupo conmutativo con carácter de signo no trivial): \texttt{wall\_of\_eight}.
+
+Si \(k\equiv3\pmod8\), el muro no estorba: \(X^2+2Y^2+Z^2=k+1\) tiene solución con los tres impares. Con \(u=(X+Z)/2\) y \(v=(X-Z)/2\) queda \(u^2+v^2+Y^2=(k+1)/2\equiv2\pmod4\), que es suma de tres cuadrados (Legendre) y tiene dos impares y un par.
+
+Si \(k\equiv1\pmod4\), el arreglo es \((a,b,b,d)\) y el grupo es cíclico, la involución es el doble de un elemento y el carácter de signo vale 1 en ella. La diagonal da entonces \(X^2+2Y^2+Z^2=(k-1)/4\) con \(X,Y,Z\) enteros, y \((k-1)/4\) no es de la forma \(4^i(16j+14)\). Caen \(k=57,121,185,225\ldots\)
+
+\subsection*{K10. La condición por filas (hallada por el asistente GPT)}
+
+\textbf{Teorema.} Si \(F\) es entera y simétrica, con filas de suma \(2k\) y \(F^2=L+kJ\), \(L=kI-G\), entonces cada fila \(f_i\) cumple, para todo \(j\ge0\),
+
+\[f_i^{\mathsf T}G^jf_i=k(G^j)_{ii}-(G^{j+1})_{ii}+k^{j+1}.\]
+
+\emph{Prueba.} \(F\) conmuta con \(J\) y con \(G=kI+kJ-F^2\), así que \(FG^jF=G^jF^2=kG^j-G^{j+1}+k\,G^jJ\). Se toma la diagonal. \hfill\(\blacksquare\) \textbf{Lean:} \texttt{row\_law}, \texttt{row\_test}.
+
+Mira fila por fila si hay una lista de \(2k\) unos que sirva, sin armar la coloración. En los 604 mapas de 12 puntos deja 7, y K4 bota uno de ellos por multiplicidad. \textbf{Los 6 que pasan K4 y K10 son justo los que tienen coloración.} Si eso basta en general, no se sabe.
+
+\subsection*{Lo que no se sabe}
+
+Si hay testigo para todo \(k\equiv3\pmod8\): no hay fórmula, y es lo que daría una familia infinita. K4 solo no decide en enteros: en 12 puntos, 9 mapas pasan y sólo 6 tienen coloración; K10 bota los otros tres. Falta saber si K4 y K10 juntos bastan en tamaños mayores.
+
+\section*{Parte 3. Sucesiones, torneos y una imposibilidad}
+
+\subsection*{F. Dos sucesiones con soportes complementarios}
+
+\textbf{Teorema F.} Sean \(\Gamma\) un grupo conmutativo finito de orden \(k\) y \(A,B,P,Q:\Gamma\to\{0,\pm1\}\), con \(A\) y \(P\) pares, tales que en cada punto es no nula exactamente una de \(A\) y \(P\), y exactamente una de \(B\) y \(Q\); \(A\) y \(B\) suman 0. Sea \(C_X(g)=\sum_hX(h)X(h+g)\). Si \(C_A+C_B+C_P+C_Q\le0\) fuera de 0 y \(C_A+C_B\le C_P+C_Q\) en todo punto, entonces \(R(K_{2,k+1},K_{2,k+1})\ge4k+1\).
+
+\emph{Prueba.} Se aplica el principio común de la parte 1 a \(U=\begin{pmatrix}A&B\\B^{\mathsf T}&-A\end{pmatrix}\) y \(V=\begin{pmatrix}P&Q\\Q^{\mathsf T}&-P\end{pmatrix}\), con cada letra leída como la matriz del grupo. \hfill\(\blacksquare\) \textbf{Lean:} \texttt{supports\_lower}, \texttt{Good.lower}, \texttt{Good.exact}.
+
+Hay solución cíclica para todo \(k\) impar de 5 a 35 y para 37, 49, 61 y 65 (\textbf{Lean:} \texttt{ValoresF.lean}). Con \(k=65\) se obtiene \(R(K_{2,66},K_{2,66})\ge261\); como \(261=15^2+6^2\), el tope usado aquí no decide entre 261 y 262. Para \(\Gamma=\mathbb Z_k\) con \(k\) impar no es una forma nueva: por \(\mathbb Z_{2k}\cong\mathbb Z_2\times\mathbb Z_k\) es la de dos bloques circulantes de \(\mathbb Z_{2k}\), salvo una normalización. No sabemos si hay solución para todo \(k\) impar.
+
+\subsection*{G. Torneos con signos}
+
+\textbf{Teorema G.} Sea \(k\ge2\) y \(V\) simétrica de orden \(2k\), con ceros exactamente en la diagonal y en una permutación \(P\) sin puntos fijos (\(P=P^{\mathsf T}\), \(P^2=I\)), \(\pm1\) en lo demás, y \(V^2=(2k-2)I\). Entonces \(R(K_{2,k+1},K_{2,k+1})\ge4k+1\).
+
+\emph{Prueba.} Con \(U=I-P\), \(U\pm V\) son de signos, \(U\mathbf 1=0\), \(U^2=2I-2P\) y \(U^2+V^2=2kI-2P\le0\) fuera de la diagonal. Además \(U^2\le V^2\) casilla por casilla. Se aplica el principio común. \hfill\(\blacksquare\)
+
+\textbf{Equivalencia.} Si \(k\) es impar, \(V\) existe si y sólo si existe \(Z\) de orden \(k\) con entradas \(0,\pm1\), diagonal 0, exactamente una de \(Z_{ij}\), \(Z_{ji}\) no nula para \(i\ne j\), y \(ZZ^{\mathsf T}=\frac{k-1}2I\). Entonces \(k=2t^2+1\).
+
+\emph{Prueba.} Sean \(i'\) la pareja de \(i\) y \(r_i=\prod_{l\ne i,i'}v_{il}\). Dos filas de parejas distintas comparten \(2k-4\) casillas no nulas y su producto escalar es 0: tienen \(k-2\) signos contrarios, un número impar, y el producto de todos es \(-1\). De ahí \(c=r_ir_{i'}\) es el mismo para toda pareja. Como \(c^k=\prod_ir_i=\prod_{\{i,j\}}v_{ij}^2=1\) y \(k\) es impar, \(c=1\). Al cambiar el signo de un punto en las parejas que haga falta, todos los \(r_i\) quedan iguales, y los bloques de parejas son \(\begin{pmatrix}a&b\\-b&-a\end{pmatrix}\), con \(A\) simétrica y \(B\) antisimétrica; \(V^2=(2k-2)I\) da \(AB=BA\) y \((A+B)(A+B)^{\mathsf T}=(2k-2)I\), y sirve \(Z=(A+B)/2\). La vuelta es \(A=Z+Z^{\mathsf T}\), \(B=Z-Z^{\mathsf T}\). Por último, una matriz racional de orden impar con \(ZZ^{\mathsf T}=wI\) obliga a que \(w\) sea un cuadrado. \hfill\(\blacksquare\) \textbf{Lean:} \texttt{figure\_iff}, \texttt{size}, \texttt{tournament\_lower}, \texttt{tournament\_exact}.
+
+Que \(k=2t^2+1\) para un torneo así ya está en la tesis de Stewart (2005), que no hay ninguno de orden 4 a 10 lo demostraron Lundgren, Reid, Severini y Stewart (2006), y la forma en bloques está en Craigen (1995), que no leímos completo. No hallamos publicada la equivalencia ni su uso en números de Ramsey. Con \(k=3\) da la cota inferior 13; el valor exacto es 14, ya conocido (Exoo, Harborth y Mengersen, 1991).
+
+\subsection*{\texorpdfstring{S. Una receta de producto que no puede dar \(a\) impar (demostrado por el asistente GPT)}{S. Una receta de producto que no puede dar a impar (demostrado por el asistente GPT)}}
+
+\textbf{Teorema S.} Sean \(T\) y \(N\) simétricas de \(\pm1\) y de orden \(4a\), con las filas de \(N\) de suma 0. Si \((T^2)_{ij}\le0\) y \(|(TN+NT)_{ij}|\le(T^2)_{ij}\) para todo \(i\ne j\), entonces \(a\) es par.
+
+\emph{Prueba.} Las dos condiciones dan \(T^2=4aI\) y \(C=TN+NT\) diagonal. \(T^2\) es escalar, luego \(TC=CT\); \(T\) no tiene ceros y \(C=dI\). Como \(N\mathbf 1=0\), \(d=0\) y \(TN=-NT\). En cada fila \(\sum_jT_{ij}N_{ij}=0\); para signos, \(tn\equiv t+n-1\pmod4\), y al sumar resulta \(u=T\mathbf 1\equiv0\pmod4\). Sea \(u=4w\): \(|u|^2=16a^2\) y \(|w|^2=a^2\). Además \(Nu=-TN\mathbf 1=0\), luego \(Nw=0\). Cada entrada de \(N\) es impar, así que \(0\equiv\sum_iw_i\equiv|w|^2=a^2\pmod2\). \hfill\(\blacksquare\) \textbf{Lean:} \texttt{recipe\_without\_loose\_points}.
+
+Se refiere sólo a una receta: multiplicar una pieza fija de \(4a\) puntos, sin puntos sueltos, por una matriz de Paley. No dice que falle la cota en esos tamaños.
+
+\end{document}

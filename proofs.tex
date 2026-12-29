@@ -1,0 +1,281 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,longtable,array,calc,tikz}
+\usepackage[margin=0.95in,top=0.8in,bottom=0.85in,footskip=0.4in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\pdfstringdefDisableCommands{\let\(\empty\let\)\empty}\hypersetup{unicode,pdftitle={Proofs for the Ramsey numbers of K(2,n)},pdfauthor={Juan Luis Linares O.}}
+\definecolor{rojo}{HTML}{C0322B}\definecolor{azul}{HTML}{2F5FA8}\definecolor{verde}{HTML}{CDEBCB}\definecolor{verdeb}{HTML}{2E7D32}\definecolor{celeste}{HTML}{DCE8F8}\definecolor{gris}{HTML}{E4E4E4}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}\DeclareUnicodeCharacter{2082}{\ensuremath{_2}}\DeclareUnicodeCharacter{2212}{\ensuremath{-}}\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\newcounter{none}\newcommand{\real}[1]{#1}\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\newcommand{\pandocbounded}[1]{#1}\newcommand{\fuente}[1]{{\small\color{black!65}#1\par}}
+\newcommand{\caja}[5]{\tikz[baseline=(n.base)]{\node[draw=#2,#3,line width=.6pt,fill=#1,rounded corners=1.5pt,inner xsep=2pt,inner ysep=2.5pt,align=center,minimum width=1.52cm,font=\scriptsize] (n) {\textbf{#4}\\#5};}\hspace{2pt}\allowbreak}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 2pt}\setlength{\emergencystretch}{4em}\setlength{\LTleft}{0pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Proofs for the Ramsey numbers of $K_{2,n}$\par}\vspace{9pt}
+{\large Juan Luis Linares O.}\\[2pt]
+{\small\href{https://orcid.org/0009-0007-6510-8409}{ORCID 0009-0007-6510-8409}}\\[4pt]
+Version 1, 29 December 2026
+\end{center}
+This supplement accompanies ``Theorems and exact values for Ramsey numbers of books and of \(K_{2,n}\)'' and collects the proofs about \(K_{2,n}\). The names in typewriter font are those of the theorems in the Lean files. Where Lean is not mentioned, the proof is the one in the text. The citations and the authorship of each part are in the main document.
+
+\section*{\texorpdfstring{Part 1. \(R(K_{2,n},K_{2,n})\) with Hadamard matrices and designs}{Part 1. R(K\_\{2,n\},K\_\{2,n\}) with Hadamard matrices and designs}}
+
+In this part and in the two that follow, a \(K_{2,n}\) of one color is one that has all its edges of that color, and \(R(K_{2,n},K_{2,n})\) is the least \(N\) such that every coloring of \(K_N\) in two colors contains one.
+
+\subsection*{The multiples of 4}
+
+\textbf{Theorem.} Let \(q\equiv3\pmod4\) be a prime power, \(i\ge0\) and \(n=2^i(q+1)\); or else \(n=2^i\) with \(i\ge2\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(R(K_{2,n},K_{2,n})\ge4n-3\).
+\item
+  If a prime \(r\equiv3\pmod4\) divides \(4n-3\) exactly once, \(R(K_{2,n},K_{2,n})=4n-3\).
+\item
+  There are infinitely many multiples of 4 with an exact value given by a formula: \(R(K_{2,q+1},K_{2,q+1})=4q+1\) for every prime \(q\equiv23\pmod{36}\), and \(R(K_{2,n},K_{2,n})=4n-3\) for \(n=2^{110t+6}\), \(t\ge0\).
+\item
+  \textbf{For almost all primes} \(q\equiv3\pmod4\) (density 1 among them), \(R(K_{2,q+1},K_{2,q+1})=4q+1\).
+\end{enumerate}
+
+\textbf{Scope.} "Infinitely many" is said only of the multiples of 4. For odd \(n\) the equality is already in Corollary 3 of Exoo, Harborth and Mengersen (1991); for example, \(n=2^{6j+3}+1\) gives \(4n-4=2^{6j+3}(3+1)\) and \(4n-3\equiv6\pmod9\): \(n=9,513,32769,\dots\) That corollary does not touch the multiples of 4: there \(4n-4\equiv4\pmod8\) and each allowed factor is a multiple of 4, so no factor 2 is left over (\(t=0\)) and its bound is at most \(4n-4\). For \(n\equiv2\pmod4\), infinitely many values with \(R=4n-2\) were known (Corollary 1, \(4n-3\) prime), as well as the isolated case \(R=21\), \(n=6\) (figure on p. 210).
+
+In particular \(R=189\), 237, 253, 285 and 301 for \(n=48,60,64,72,76\) (the 301 uses another pair of matrices).
+
+\textbf{With the matrices already known.} It is enough that a skew Hadamard matrix and a symmetric one of order \(n\) exist, with no relation between them. The census arXiv 2612.12658 (December 2026) gives 404 and 428 as the first unresolved orders. Therefore, \textbf{the conjecture \(4n-3\le R\le4n-2\) holds for every multiple of 4 up to 400}: 41 values are exact (\(4n-3\)) by the two-squares rule, 33 are \(4n-2\) because \(4n-3\) is a prime power (already known), and 26 remain between the two by these criteria. It depends on the census; the ones given by a formula, the 301 and, by Part 3, \(n=20\), 24 and 36 are in Lean.
+
+\textbf{Every odd part} (proposed by the AI assistant GPT)\textbf{.} Verma (arXiv 2612.27940, Theorem 1.1) gives the two matrices of order \(2^tv\) for every odd \(v\) and every large \(t\). Then \textbf{for each odd \(v\) there are infinitely many \(t\) with \(R(K_{2,n},K_{2,n})=4n-3\), \(n=2^tv\).} \emph{Proof.} For \(v\ge3\), \(2v-3\equiv3\pmod4\) and some prime \(r\equiv3\pmod4\) divides it with odd exponent \(a\). If \(t\equiv-1\pmod{\varphi(r^{a+1})}\), \(4\cdot2^tv-3\equiv2v-3\pmod{r^{a+1}}\) and the exponent is preserved: \(4n-3\) is not a sum of two squares. For \(v=1\), item 3. \hfill\(\blacksquare\) By hand, relying on an article from December 2026.
+
+\subsection*{Proof}
+
+\textbf{Step 1, the construction.} \(k=n-1\). \(P\) of size \(k\times k\): \(P^{\mathsf T}=-P\), \(\pm1\) off the diagonal, rows of sum 0, \(PP^{\mathsf T}=kI-J\). \(E\) a symmetric \(\pm1\) matrix with \(E^2=(k+1)I-J\).
+
+\[U=\begin{pmatrix}0&P\\-P&0\end{pmatrix},\quad V=\begin{pmatrix}E&I\\I&-E\end{pmatrix},\quad M=\begin{pmatrix}U+V&U-V\\U-V&U+V\end{pmatrix}.\]
+
+\(M\) is symmetric, with entries \(\pm1\) and rows of sum 0. \(M^2\) has blocks \(2U^2+2V^2\) and \(2U^2-2V^2\): the cross products cancel. \(U^2=I_2\otimes(kI-J)\) and \(V^2=I_2\otimes((k+2)I-J)\), and off the diagonal \(M^2\) has only 0 and \(-4\). Two rows of sum 0 and product \(\le0\) have at most \(k\) columns \((+,+)\) and \(k\) columns \((-,-)\). Removing the columns of the two vertices can only lower both counts. \textbf{Lean:} \texttt{core\_lower}.
+
+\textbf{Step 2, the fields.} \(\chi\) is the quadratic character of the field with \(q\) elements and \(\chi(-1)=-1\). The matrices \(P_{xy}=\chi(y-x)\) and \(E_{xy}=\chi(x+y)+[x+y=0]\) work. Everything follows from \(\sum_z\chi(z+a)\chi(z+b)=q[a=b]-1\). In \(E^2\), the two extra terms are \(\chi(y-x)+\chi(x-y)=0\). \textbf{Lean:} \texttt{chi\_two}, \texttt{field\_lower}.
+
+\textbf{Step 3, the doubling.} If \(H\) is a skew Hadamard matrix and \(S\) a symmetric one, of order \(n\), then so are, of order \(2n\), \(\begin{pmatrix}H&H\\-H^{\mathsf T}&H^{\mathsf T}\end{pmatrix}\) and \(\begin{pmatrix}S&S\\S&-S\end{pmatrix}\). One starts from the Paley pair or from the pair of order 1; each matrix is normalized separately with signs on rows and columns simultaneously, which preserve skewness and symmetry; the first row and the first column are removed, and from the core of \(H\) one subtracts \(I\): this leaves \(P\) and \(E\). \textbf{Lean:} \texttt{pair\_double}, \texttt{pair\_paley}, \texttt{pair\_lower}, \texttt{main\_lower}.
+
+\textbf{Step 4, the upper bound.} If on \(4k+1\) points there were no \(K_{2,k+1}\) of one color, there would be a symmetric conference matrix of order \(4k+2\), and \(4k+1\) would be a sum of two squares; a prime \(r\equiv3\pmod4\) that divides it exactly once prevents this. \textbf{Lean:} \texttt{upper}, \texttt{main\_exact}.
+
+\textbf{Step 5, infinitely many.} If \(q=36m+23\), \(4q+1=3(48m+31)\) and 3 does not divide \(48m+31\). By Dirichlet there are infinitely many such primes. \textbf{Lean:} \texttt{prime\_family}, \texttt{infinitely\_many}. If \(n=2^{110t+6}\), \(4n-3\equiv11\pmod{121}\), because \(2^{110}\equiv1\). \textbf{Lean:} \texttt{pow\_exact}, \texttt{infinitely\_many\_even}.
+
+\textbf{Step 6, almost all (by hand).} For a prime \(r\equiv3\pmod4\), the primes \(q\) with \(r\) exactly once in \(4q+1\) occupy \(r-1\) of the \(r(r-1)\) invertible classes modulo \(r^2\): density \(1/r\). With several distinct \(r\), and with the class of \(q\) modulo 4, the conditions are independent (Chinese remainder theorem and primes in progressions). The density of the \(q\) that fail for every \(r\le y\) is \(\prod(1-1/r)\), which tends to 0 because \(\sum1/r\) over \(r\equiv3\pmod4\) diverges. \hfill\(\blacksquare\)
+
+\subsection*{How fast}
+
+{\def\LTcaptype{none} % do not increment counter
+{\footnotesize\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{4pt}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.25}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.25}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.25}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.25}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+Primes \(q\equiv3\) (mod 4) up to
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+exact \(4q+1\) (not a sum of two squares)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+exact \(4q+2\) (\(4q+1\) a prime power, already known)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+undecided by these two criteria
+\end{minipage} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1,000 & 53\% & 21\% & 26\% \\
+100,000 & 65\% & 11\% & 24\% \\
+3,000,000 & 69\% & 9\% & 23\% \\
+\end{longtable}}
+}
+
+The limit is 100\%, but it is approached very slowly. "Undecided" does not mean "unknown": \(q=11\) falls there and \(R=46\) by the Mathon graph on 45 points.
+
+\subsection*{The even numbers that are not multiples of 4}
+
+There \(k=n-1\equiv1\pmod4\) and, from \(n=6\) on, the matrix \(E\) cannot exist. Another pair is needed.
+
+\textbf{The common principle.} Let \(U\), \(V\) be symmetric of order \(2k\), with \(U+V\) and \(U-V\) having entries \(\pm1\) and the rows of \(U\) having sum 0. If \((U^2+V^2)_{xy}\le0\) for \(x\ne y\) and \(U^2\le V^2\) in every entry, there is a coloring of \(4k\) points with no \(K_{2,k+1}\) of one color. \emph{Proof.} The same count as in Step 1. \hfill\(\blacksquare\) \textbf{Lean:} \texttt{two\_blocks}. It contains both constructions.
+
+\textbf{Theorem} (found by the AI assistant GPT)\textbf{.} If there is a symmetric conference core \(Q\) of order \(k\) (zero diagonal, \(\pm1\) elsewhere, \(Q^2=kI-J\)) and a matrix \(F\) with entries \(\pm1\) and \(FF^{\mathsf T}=F^{\mathsf T}F=(k-1)I+J\), then \(R(K_{2,k+1},K_{2,k+1})\ge4k+1\).
+
+\emph{Proof.} \(U=\begin{pmatrix}Q&0\\0&-Q\end{pmatrix}\) and \(V=\begin{pmatrix}I&F\\F^{\mathsf T}&-I\end{pmatrix}\) give \(U^2=I_2\otimes(kI-J)\) and \(V^2=I_2\otimes(kI+J)\). \hfill\(\blacksquare\) \textbf{Lean:} \texttt{mixed\_lower}, \texttt{design\_lower}; with the Brouwer design, \texttt{brouwer\_lower}, which assumes as given the two parts of a Hadamard matrix of order \(2s+2\); the three values of the table are complete in Lean.
+
+\(F\) requires \(2k-1\) to be a square, that is, \(k=2s^2+2s+1\). With \(s\) an odd prime power, \(F=J-2N\) comes from the Brouwer design with parameters \((k,s^2,s(s-1)/2)\); if \(k\) is a prime power, \(Q\) is of Paley type.
+
+{\def\LTcaptype{none} % do not increment counter
+{\footnotesize\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{4pt}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.07}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.09}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.09}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.11}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.12}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.52}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+\(s\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(k\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(n\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(4n-3\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+How
+\end{minipage} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+7 & 113 & 114 & \(3\cdot151\) & 453, exact & Lean, \texttt{ramsey\_K2\_114\_eq\_453} \\
+17 & 613 & 614 & \(11\cdot223\) & 2453, exact & Lean, \texttt{ramsey\_K2\_614\_eq\_2453} \\
+19 & 761 & 762 & \(3\cdot5\cdot7\cdot29\) & 3045, exact & Lean, \texttt{ramsey\_K2\_762\_eq\_3045} \\
+\end{longtable}}
+}
+
+It is not known whether there are infinitely many such \(s\): this requires \(s\) and \(2s^2+2s+1\) to be prime powers simultaneously.
+
+\section*{Part 2. The wheels (circulant blocks)}
+
+\subsection*{Starting point}
+
+Red and blue on \(4k\) points, with no two points having \(k+1\) common neighbors of one color. One exists if and only if \(R(K_{2,k+1},K_{2,k+1})\ge4k+1\). \(S\) = red − blue, \(s\) = row sums. \textbf{Near-regular:} every \(s_x=\pm1\). Then \(M=S-\mathrm{diag}(s)\) has entries \(\pm1\), is symmetric, and each row has sum 0.
+
+\subsection*{K1. The condition}
+
+A coloring is \emph{good} if no two points have \(k+1\) common neighbors of the same color. A near-regular coloring is good if and only if \(M^2\le0\) off the diagonal.
+
+\emph{Proof.} \(4\,\mathrm{red}(x,y)=4k-2+s_x+s_y-2S_{xy}+(S^2)_{xy}\) and the blue count is the same with the three middle terms changed in sign. Good means \(|s_x+s_y-2S_{xy}|+(S^2)_{xy}\le2\). With \(s=\pm1\) one checks the eight cases and obtains \((M^2)_{xy}=(S^2)_{xy}-(s_x+s_y)S_{xy}\le0\). \hfill\(\blacksquare\) Without "near-regular" sufficiency fails: with everything red, \(M=J-4kI\) and \(M^2=-4k\) off the diagonal, and it is bad. \textbf{For every coloring}, with \(u=(s_x+s_y)S_{xy}\): it is good if and only if \((M^2)_{xy}\le\min(0,\,4-2u)\). \emph{Proof.} The condition is \(|u-2|+(M^2)_{xy}+u\le2\); one separates \(u\le2\) from \(u>2\). \hfill\(\blacksquare\) Thus \(M^2\le0\) is always necessary. \textbf{Lean} (towards the coloring): \texttt{lower\_of\_matrix}.
+
+\subsection*{K2. The map of slacks}
+
+\(M^2=4(kI-G)=4L\): \(G\) (the map of slacks) has integer entries \(\ge0\) and every row has sum \(k\). \(F=(M+J)/2\) has entries 0 and 1, its rows have sum \(2k\) and \(F^2=L+kJ\).
+
+\emph{Proof.} The diagonal of \(M^2\) is \(4k\) and \(M\mathbf1=0\). The entries of \(M^2\) are multiples of 4: two rows of \(\pm1\) with sum 0 and length \(4k\) have product \(\equiv4k\equiv0\pmod4\). \hfill\(\blacksquare\)
+
+\subsection*{K9. Integer square root = coloring (idea of the AI assistant OpenAI Codex)}
+
+If \(F\) is integral, symmetric, of order \(4k\), with rows of sum \(2k\) and \(F^2=L+kJ\), \(L=kI-G\), \(G\ge0\), then \(F\) has entries 0 and 1 and gives a good coloring of \(4k\) points.
+
+\emph{Proof.} In row \(i\), \(\sum F(F-1)=(2k-G_{ii})-2k=-G_{ii}\le0\) and every integer summand \(t(t-1)\) is \(\ge0\): all of them are 0. \hfill\(\blacksquare\) \textbf{Lean:} \texttt{integral\_root}.
+
+\subsection*{K3. What can be read off the map}
+
+Every row of \(M\) has sum 0 on each piece of the map; the pieces have an even number of points. \(\prod_C|C|\,\tau(C)\) is a square. \(\det(tI+L)/t=X^2+tY^2\). An integer eigenvalue of odd multiplicity is a square.
+
+\emph{Proof.} \(L\) annihilates the indicator vector of the piece and \(\|M v\|^2=v^{\mathsf T}M^2v\). \textbf{Lean:} \texttt{kernel\_of\_square}. Let \(H=M/2\), rational and symmetric, with \(H^2=L\). Both annihilate \(\ker L\), which is spanned by the indicator vectors of the pieces. The product of the nonzero eigenvalues of \(L\) is \(\prod|C|\,\tau(C)\) and it is the square of the determinant of \(H\) on \((\ker L)^\perp\), which is rational; being an integer, it is a perfect square. For the third, \(H\mathbf1=0\), so the characteristic polynomial of \(H\), of even degree \(4k\), is \(x\,q(x)\) with \(q\) rational, and \(\det(tI+L)\) is the product of its values at \(i\sqrt t\) and \(-i\sqrt t\). If \(q(i\sqrt t)=X(t)+i\sqrt t\,Y(t)\), with \(X\) and \(Y\) rational, that product is \(t\,(X^2+tY^2)\). For the last, if \(\lambda\) is an integer and its eigenspace in \(L\) has odd dimension \(r\), \(H\) acts on it with \(H^2=\lambda\) and its determinant is rational; hence \(\lambda^r\) is a square, and so is \(\lambda\). \hfill\(\blacksquare\)
+
+\subsection*{K4. Complete criterion over the rationals}
+
+\emph{Precedent:} it follows from Friedland\textquotesingle s classification (1993) and from the transfer of quadratic forms with Hasse--Minkowski, according to a review by the AI assistant GPT. It is presented as a corollary, not as a result of our own.
+
+\textbf{Theorem.} Let \(Q\) be rational, symmetric, positive semidefinite; the characteristic polynomial is used, and \(\mathrm{disc}\) is the Gram determinant, without sign, modulo squares. There is a rational symmetric \(T\) with \(T^2=Q\) if and only if, for each irreducible factor of the polynomial of \(Q\) with a root \(\lambda\) that is not a square in \(K=\mathbb Q(\lambda)\): (i) its multiplicity is even, \(2s\); (ii) \((-1)^s\,\mathrm{disc}_K(E_\lambda)\) is a norm from \(K(\sqrt\lambda)\), with \(E_\lambda=\ker(Q-\lambda)\) over \(K\) and the usual dot product.
+
+\emph{Necessity.} \(T\) preserves \(E_\lambda\) and there \(T^2=\lambda\). If \(v\ne0\), \(v\) and \(Tv\) are independent, the plane they span is stable and so is its complement. Its Gram determinant is \(\lambda\langle v,v\rangle^2-\langle v,Tv\rangle^2\), minus a norm. This is repeated \(s\) times.
+
+\emph{Sufficiency.} If \(\lambda=\mu^2\) in \(K\), \(T=\mu\). If not, one looks for a plane \(\langle v,w\rangle\) with \(\langle w,w\rangle=\lambda\langle v,v\rangle\) and sets \(Tv=w\), \(Tw=\lambda v\), which is symmetric.
+
+--- Dimension 2, discriminant \(\delta\): \(-\delta=x^2-\lambda y^2\). Since \(\delta\) is positive in every real embedding, \(y\ne0\). With \(v\ne0\), \(\alpha=\langle v,v\rangle\), \(e\perp v\) and \(\langle e,e\rangle=\alpha\delta\), the vector \(w=\frac xy v+\frac1y e\) works: \(\langle w,w\rangle=\alpha\,\frac{x^2+\delta}{y^2}=\lambda\alpha\).
+
+--- Dimension \(2s\ge4\): let \(v\ne0\), \(\alpha=\langle v,v\rangle\). The form \(v^\perp\perp\alpha\langle1,-\lambda\rangle\) has dimension \(\ge5\): it is isotropic at every finite prime, and over the reals it is indefinite because \(\lambda\) and \(\alpha\) are positive in every embedding. By Hasse and Minkowski there is \(e\in v^\perp\) with \(\langle e,e\rangle+\alpha(x^2-\lambda y^2)=0\), not all zero; \(y\ne0\), because without it the form is definite. The vector \(w=(xv+e)/y\) works. The complement of the plane has dimension \(2s-2\) and satisfies (ii); repeat.
+
+One piece is chosen per factor and transported by the embeddings of \(K\). The orthogonal sum is unchanged by Galois and is self-adjoint: its matrix in the usual basis is rational and symmetric. \hfill\(\blacksquare\)
+
+It contains the Bruck--Ryser and Belevitch conditions. Together with K9: \textbf{for a map that passes K4, it only remains to require a root \(T^2=L\) with \(T+J/2\) integral.}
+
+\subsection*{K5. Bipartite pieces}
+
+If the map has an odd number of bipartite pieces, \(2k\) is a square. If it has \(2s\), of sizes \(c_i\), and \(2k\) is not a square, \((-1)^s\prod c_i\) is a norm from \(\mathbb Q(\sqrt{2k})\). With two: \(x^2+c_1c_2z^2=2ky^2\) has a nonzero solution.
+
+\emph{Proof.} K4 with \(\lambda=2k\): its eigenspace has as an orthogonal basis the sign vectors of the bipartite pieces. \hfill\(\blacksquare\) Example: \(K_{3,3}\cup K_{3,3}\) with \(k=3\) is impossible, because 6 is not a sum of two squares.
+
+\subsection*{K6. Four circulant blocks, for every commutative group}
+
+\textbf{Theorem.} \(\Gamma\) finite commutative of order \(k-1\), \(k\ge2\). If \(a,b,d:\Gamma\to\{\pm1\}\) have sum 0, \(a\) is even and \(P_a+2P_b+P_d\le-4\) away from 0 (\(P\): autocorrelation), there is a good coloring of \(4k\) points. If moreover \(k\ge3\) and a prime \(p\equiv3\pmod4\) divides \(4k+1\) exactly once, \(R(K_{2,k+1},K_{2,k+1})=4k+1\).
+
+\textbf{Lean:} \texttt{four\_wheels}, \texttt{exact\_wheels}; with the witnesses found by search, \texttt{ramsey\_K2\_60\_eq\_237} and \texttt{ramsey\_K2\_78\_eq\_309}. The upper bound is the theorem \texttt{upper}.
+
+\subsection*{\texorpdfstring{K7. Rigidity of the border, the corner and the block sums (\(k\) odd, \(k\ge5\))}{K7. Rigidity of the border, the corner and the block sums (k odd, k\textbackslash ge5)}}
+
+\textbf{Theorem.} Consider a good near-regular coloring of \(4k\) points with a group \(\Gamma\) of order \(L=k-1\) (commutative or not) that fixes 4 points and moves the others freely. Up to order: every block has rows of sum 0; the borders of the four orbits are \(r,-r,s,-s\) with \(r\perp s\); the corner is \(\pm\epsilon\epsilon^{\mathsf T}\), \(\epsilon=(1,1,-1,-1)\); each point has a single slack inside its orbit, given by an involution.
+
+\emph{Proof.} Let \(t_{qq'}\) be the row sum of the block, \(b_{uq}\) the border, \(K\) the corner and \(g\) the row sums of \(G\) by orbit.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\sum_{q'}t_{qq'}^2+4L=4k-4g_{qq}\), that is, \(\sum t^2=4(1-g_{qq})\). \(L\) is even and so are the \(t\): either \(g_{qq}=1\) and the row is 0, or \(g_{qq}=0\) and it has a single \(\pm2\).
+\item
+  Each row of \(M\) at a fixed point has sum 0 and \(|\sum K|\le4<2L\): each row of \(B=(b_{uq})\) has sum 0. Two rows of \(B\) have product \(\le0\), because \(L\cdot2>4\). Thus the four rows are \(\{e,-e,f,-f\}\) or \(\{e,-e,f',g'\}\), with \(e,f',g'\) orthogonal up to sign.
+\item
+  In the second case the columns of \(B\) have sums \(2,-2,0,0\): \(t\) is diagonal (it is symmetric and each row has at most one nonzero entry), with \(\mp2\) at two orbits and 0 elsewhere. Rows 1 and 2 of \(B\) are opposite and \(g_{12}\ge L-1\); since the row of \(G\) has sum \(L+1\), those two points have no slack with the orbits: \(Kb_q=-t_{qq}b_{\cdot q}\) in rows 1 and 2. Hence \(K_{1\cdot}=(\kappa,\kappa,-\kappa,-\kappa)\) and \(K_{2\cdot}=-K_{1\cdot}\), and \(K_{12}=\kappa=-K_{21}\): this contradicts symmetry.
+\item
+  In the first case the columns have sum 0, so each row of \(t\) has sum 0 and cannot have a single \(\pm2\): \(t=0\) and \(g_{qq}=1\). The columns of \(B\) are \(r,-r,s,-s\); the entries of \(KB\) are \(\le0\) and each row has sum 0, so \(KB=0\), and with symmetry \(K=\pm\epsilon\epsilon^{\mathsf T}\). The interior slack is a symmetric permutation without fixed points that commutes with \(\Gamma\): an involution. \hfill\(\blacksquare\) For \(k\) even the count leaves other quotients (with \(t=\pm1\) and no interior slack): \(k\) odd is needed. Example by the AI assistant GPT, counted separately: with \(C\) the Paley conference matrix of order 14, \(H=\begin{pmatrix}C+I&C-I\\C-I&-C-I\end{pmatrix}\) and \(M=H\otimes\begin{pmatrix}1&-1\\-1&1\end{pmatrix}\) give a good coloring of 56 points, with a group of order 13 that fixes 4 points (\(k=14\)). The run through all quotients, from \(k=5\) to 25, gives the same as the theorem.
+\end{enumerate}
+
+\subsection*{K8. The wall of 8}
+
+\textbf{Theorem.} In K7, if \(k\equiv3\pmod4\), then \(k\equiv3\pmod8\). \textbf{Thus, for 189, 253 and 285 (\(k=47,63,71\)) there is no good near-regular coloring with the action of K7}, whatever the arrangement of the blocks. The three values exist by the construction of Part 1, and there is no contradiction: there the slacks are 0 or 1, and K7 forces one of at least \(L-1\) between two fixed points.
+
+\emph{Proof.} \(L\equiv2\pmod4\): \(\Gamma\) has a subgroup of index 2 and odd order; let \(\chi\) be its sign character. Every involution lies outside that subgroup, and \(\chi=-1\) on it. On projecting onto \(\chi\) the fixed points disappear and a \(4\times4\) matrix remains; each entry is 2 times the sum of \(L/2\) signs: twice an odd number. The diagonal of its square says \(4\cdot(\text{sum of four odd squares})=4(k+1)\), and four odd squares add up to 4 modulo 8. \hfill\(\blacksquare\) Here it holds for every arrangement and every group. \textbf{Lean} (arrangement \((a,b,b,d)\), commutative group with nontrivial sign character): \texttt{wall\_of\_eight}.
+
+If \(k\equiv3\pmod8\), the wall is no obstacle: \(X^2+2Y^2+Z^2=k+1\) has a solution with all three odd. With \(u=(X+Z)/2\) and \(v=(X-Z)/2\) this becomes \(u^2+v^2+Y^2=(k+1)/2\equiv2\pmod4\), which is a sum of three squares (Legendre) and has two odd terms and one even.
+
+If \(k\equiv1\pmod4\), the arrangement is \((a,b,b,d)\) and the group is cyclic, the involution is the double of an element and the sign character equals 1 on it. The diagonal then gives \(X^2+2Y^2+Z^2=(k-1)/4\) with \(X,Y,Z\) integers, and \((k-1)/4\) is not of the form \(4^i(16j+14)\). This rules out \(k=57,121,185,225\ldots\)
+
+\subsection*{K10. The row condition (found by the AI assistant GPT)}
+
+\textbf{Theorem.} If \(F\) is integral and symmetric, with rows of sum \(2k\) and \(F^2=L+kJ\), \(L=kI-G\), then each row \(f_i\) satisfies, for every \(j\ge0\),
+
+\[f_i^{\mathsf T}G^jf_i=k(G^j)_{ii}-(G^{j+1})_{ii}+k^{j+1}.\]
+
+\emph{Proof.} \(F\) commutes with \(J\) and with \(G=kI+kJ-F^2\), so \(FG^jF=G^jF^2=kG^j-G^{j+1}+k\,G^jJ\). Take the diagonal. \hfill\(\blacksquare\) \textbf{Lean:} \texttt{row\_law}, \texttt{row\_test}.
+
+It checks row by row whether there is a list of \(2k\) ones that works, without building the coloring. Of the 604 maps on 12 points it leaves 7, and K4 rejects one of them by multiplicity. \textbf{The 6 that pass K4 and K10 are exactly those that have a coloring.} Whether this suffices in general is not known.
+
+\subsection*{What is not known}
+
+Whether there is a witness for every \(k\equiv3\pmod8\): there is no formula, and that is what would give an infinite family. K4 alone does not decide over the integers: on 12 points, 9 maps pass and only 6 have a coloring; K10 rejects the other three. It remains to be known whether K4 and K10 together suffice for larger sizes.
+
+\section*{Part 3. Sequences, tournaments and an impossibility}
+
+\subsection*{F. Two sequences with complementary supports}
+
+\textbf{Theorem F.} Let \(\Gamma\) be a finite commutative group of order \(k\) and \(A,B,P,Q:\Gamma\to\{0,\pm1\}\), with \(A\) and \(P\) even, such that at each point exactly one of \(A\) and \(P\) is nonzero, and exactly one of \(B\) and \(Q\); \(A\) and \(B\) have sum 0. Let \(C_X(g)=\sum_hX(h)X(h+g)\). If \(C_A+C_B+C_P+C_Q\le0\) away from 0 and \(C_A+C_B\le C_P+C_Q\) at every point, then \(R(K_{2,k+1},K_{2,k+1})\ge4k+1\).
+
+\emph{Proof.} Apply the common principle of Part 1 to \(U=\begin{pmatrix}A&B\\B^{\mathsf T}&-A\end{pmatrix}\) and \(V=\begin{pmatrix}P&Q\\Q^{\mathsf T}&-P\end{pmatrix}\), with each letter read as the matrix of the group. \hfill\(\blacksquare\) \textbf{Lean:} \texttt{supports\_lower}, \texttt{Good.lower}, \texttt{Good.exact}.
+
+There is a cyclic solution for every odd \(k\) from 5 to 35 and for 37, 49, 61 and 65 (\textbf{Lean:} \texttt{ValoresF.lean}). With \(k=65\) one obtains \(R(K_{2,66},K_{2,66})\ge261\); since \(261=15^2+6^2\), the upper bound used here does not decide between 261 and 262. For \(\Gamma=\mathbb Z_k\) with \(k\) odd it is not a new form: by \(\mathbb Z_{2k}\cong\mathbb Z_2\times\mathbb Z_k\) it is that of two circulant blocks of \(\mathbb Z_{2k}\), up to a normalization. We do not know whether there is a solution for every odd \(k\).
+
+\subsection*{G. Signed tournaments}
+
+\textbf{Theorem G.} Let \(k\ge2\) and let \(V\) be symmetric of order \(2k\), with zeros exactly on the diagonal and on a permutation \(P\) without fixed points (\(P=P^{\mathsf T}\), \(P^2=I\)), \(\pm1\) elsewhere, and \(V^2=(2k-2)I\). Then \(R(K_{2,k+1},K_{2,k+1})\ge4k+1\).
+
+\emph{Proof.} With \(U=I-P\), \(U\pm V\) are sign matrices, \(U\mathbf 1=0\), \(U^2=2I-2P\) and \(U^2+V^2=2kI-2P\le0\) off the diagonal. Moreover \(U^2\le V^2\) entry by entry. Apply the common principle. \hfill\(\blacksquare\)
+
+\textbf{Equivalence.} If \(k\) is odd, \(V\) exists if and only if there exists \(Z\) of order \(k\) with entries \(0,\pm1\), diagonal 0, exactly one of \(Z_{ij}\), \(Z_{ji}\) nonzero for \(i\ne j\), and \(ZZ^{\mathsf T}=\frac{k-1}2I\). Then \(k=2t^2+1\).
+
+\emph{Proof.} Let \(i'\) be the partner of \(i\) and \(r_i=\prod_{l\ne i,i'}v_{il}\). Two rows from different pairs share \(2k-4\) nonzero entries and their dot product is 0: they have \(k-2\) opposite signs, an odd number, and the product of all of them is \(-1\). Hence \(c=r_ir_{i'}\) is the same for every pair. Since \(c^k=\prod_ir_i=\prod_{\{i,j\}}v_{ij}^2=1\) and \(k\) is odd, \(c=1\). On changing the sign of one point in the pairs where it is needed, all the \(r_i\) become equal, and the blocks of pairs are \(\begin{pmatrix}a&b\\-b&-a\end{pmatrix}\), with \(A\) symmetric and \(B\) antisymmetric; \(V^2=(2k-2)I\) gives \(AB=BA\) and \((A+B)(A+B)^{\mathsf T}=(2k-2)I\), and \(Z=(A+B)/2\) works. The converse is \(A=Z+Z^{\mathsf T}\), \(B=Z-Z^{\mathsf T}\). Finally, a rational matrix of odd order with \(ZZ^{\mathsf T}=wI\) forces \(w\) to be a square. \hfill\(\blacksquare\) \textbf{Lean:} \texttt{figure\_iff}, \texttt{size}, \texttt{tournament\_lower}, \texttt{tournament\_exact}.
+
+That \(k=2t^2+1\) for such a tournament is already in Stewart\textquotesingle s thesis (2005); that there is none of order 4 to 10 was proved by Lundgren, Reid, Severini and Stewart (2006); and the block form is in Craigen (1995), which we have not read in full. We did not find the equivalence or its use in Ramsey numbers published. With \(k=3\) it gives the lower bound 13; the exact value is 14, already known (Exoo, Harborth and Mengersen, 1991).
+
+\subsection*{\texorpdfstring{S. A product construction that cannot give \(a\) odd (proved by the AI assistant GPT)}{S. A product construction that cannot give a odd (proved by the AI assistant GPT)}}
+
+\textbf{Theorem S.} Let \(T\) and \(N\) be symmetric \(\pm1\) matrices of order \(4a\), with the rows of \(N\) having sum 0. If \((T^2)_{ij}\le0\) and \(|(TN+NT)_{ij}|\le(T^2)_{ij}\) for all \(i\ne j\), then \(a\) is even.
+
+\emph{Proof.} The two conditions give \(T^2=4aI\) and \(C=TN+NT\) diagonal. \(T^2\) is scalar, hence \(TC=CT\); \(T\) has no zeros and \(C=dI\). Since \(N\mathbf 1=0\), \(d=0\) and \(TN=-NT\). In each row \(\sum_jT_{ij}N_{ij}=0\); for signs, \(tn\equiv t+n-1\pmod4\), and summing gives \(u=T\mathbf 1\equiv0\pmod4\). Let \(u=4w\): \(|u|^2=16a^2\) and \(|w|^2=a^2\). Moreover \(Nu=-TN\mathbf 1=0\), hence \(Nw=0\). Each entry of \(N\) is odd, so \(0\equiv\sum_iw_i\equiv|w|^2=a^2\pmod2\). \hfill\(\blacksquare\) \textbf{Lean:} \texttt{recipe\_without\_loose\_points}.
+
+It refers to one construction only: multiplying a fixed piece of \(4a\) points, without loose points, by a Paley matrix. It does not say that the bound fails at those sizes.
+
+\end{document}
