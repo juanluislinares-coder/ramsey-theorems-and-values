@@ -1,6 +1,9 @@
 # Teoremas y valores exactos para números de Ramsey de libros y de K_{2,n}
 
-Juan Luis Linares O. · ORCID 0009-0007-6510-8409 · trabajo hecho con S1N · 29 de diciembre de 2026
+Juan Luis Linares O. · ORCID 0009-0007-6510-8409 · trabajo hecho con S1N · versión 1.1, 30 de diciembre de 2026
+
+La versión 1.1 corrige una frase del documento principal: de R(B_75, B_76) sólo sabemos que está entre 301 y 303.
+La versión 1 decía «302 o 303». No cambia ningún teorema, valor, coloración ni archivo de Lean.
 
 Este paquete reúne los teoremas que obtuvimos sobre dos familias de números de Ramsey y los valores exactos que resolvimos
 con cada uno. Todos llevan (*): no sabemos si son originales o si otras personas ya los habían demostrado. No hallamos

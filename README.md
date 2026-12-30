@@ -1,6 +1,9 @@
 # Theorems and exact values for Ramsey numbers of books and of K_{2,n}
 
-Juan Luis Linares O. · ORCID 0009-0007-6510-8409 · work done with S1N · 29 December 2026
+Juan Luis Linares O. · ORCID 0009-0007-6510-8409 · work done with S1N · version 1.1, 30 December 2026
+
+Version 1.1 corrects one sentence of the main document: for R(B_75, B_76) we only know that it lies between 301 and 303.
+Version 1 said "302 or 303". No theorem, value, coloring or Lean file changes.
 
 This package collects the theorems we obtained on two families of Ramsey numbers and the exact values solved with each one.
 We mark every theorem with (*): we do not know whether it is original or had already been proved by others. We did not find
